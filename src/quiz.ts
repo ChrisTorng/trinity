@@ -259,7 +259,7 @@ export const QUIZ: Record<string, Node> = {
     seal: 'extra',
     title: 'Atheist',
     blurb:
-      'Atheists do not believe in God, sometimes insistently so. Nietzsche meant it as a diagnosis, not a boast. (Come on, pick a more interesting path.)',
+      'Nietzsche meant it as a diagnosis, not a boast. (Come on, pick a more interesting path.)',
   },
   jewish: {
     kind: 'r',
