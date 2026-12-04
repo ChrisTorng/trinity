@@ -308,7 +308,7 @@ export const QUIZ: Record<string, Node> = {
     seal: 'extra',
     title: 'Historical-Critical Scholar',
     blurb:
-      'You read the Gospels as ancient documents and noticed that Herod the Great, who was alive at the Nativity, died around 4 BC. Correct about his second birth, and completely beside the point: the question asked about the first. The footnotes are very good.',
+      'You read the Gospels as ancient documents and noticed that Herod the Great, who was alive at the Nativity, died around 4 BC. You’re missing the point, but the footnotes are very good.',
   },
 
   // ─── Melchizedek, and other deep cuts ────────────────────────────────────
