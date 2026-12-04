@@ -401,7 +401,7 @@ export const QUIZ: Record<string, Node> = {
     seal: 'jest',
     title: 'Merely Confused',
     blurb:
-      'Trick question. In the Nicene view the Son was begotten of the Father before all ages, and was merely incarnate of the Virgin Mary, not born unto her. Despite what you may have read elsewhere, such as in, I don’t know, the Gospels. It’s a bit annoying. Also, there was no year 0.',
+      'Not wrong, exactly. The Creed gives the Son two births: begotten of the Father before all ages, and, in time, incarnate of the Virgin Mary. The question was after the first one, and you answered the second. Also, there was no year 0: the calendar goes straight from 1 BC to AD 1.',
   },
   hellenist: {
     kind: 'r',
@@ -573,6 +573,6 @@ export const QUIZ: Record<string, Node> = {
     seal: 'nihil',
     title: 'Of the True Faith',
     blurb:
-      'Sola fide, indeed! Congratulations: you have successfully navigated every major Christological heresy, and an appendix besides, in line with the Nicene Creed as the Catholic Church recites it, filioque and all. You do not understand the Trinity, and that is precisely the right answer.',
+      'Deo gratias! Congratulations: you have successfully navigated every major Christological heresy, and an appendix besides, in line with the Nicene Creed as the Catholic Church recites it, filioque and all. You do not understand the Trinity, and that is precisely the right answer.',
   },
 };
