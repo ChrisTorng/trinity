@@ -771,26 +771,67 @@ function backMark(pen: Pen, m: Margins, F: number, hits: Hit[], hover: string | 
 }
 
 /** A creature and a muttered note, centred in a box, if the box is big enough to hold them. */
+/** The scribe's own hand: a small, cramped uncial, each letter set down a little askew, word gaps narrow. */
+function scrawl(pen: Pen, fs: number, seed: number) {
+  const track = -fs * 0.015, gap = fs * 0.3;
+  const glyphs = (t: string) => {
+    const r = rng(seed ^ hashStr(t));
+    pen.font(fs, UNCIAL);
+    return [...t].map((ch) => {
+      const k = 0.94 + r() * 0.1;
+      return { ch, k, w: ch === ' ' ? gap : pen.measure(ch) * k + track, dy: (r() - 0.5) * fs * 0.08, rot: (r() - 0.5) * 0.15, a: 0.74 + r() * 0.26 };
+    });
+  };
+  const width = (t: string) => glyphs(t).reduce((s, g) => s + g.w, 0) - track;
+  const draw = (t: string, cx: number, y: number) => {
+    const gs = glyphs(t);
+    let x = cx - (gs.reduce((s, g) => s + g.w, 0) - track) / 2;
+    const c = pen.ink;
+    for (const g of gs) {
+      if (g.ch !== ' ') {
+        c.save();
+        c.translate(x, y + g.dy);
+        c.rotate(g.rot);
+        c.globalAlpha = g.a;
+        pen.font(fs * g.k, UNCIAL);
+        c.fillText(g.ch, 0, 0);
+        c.restore();
+      }
+      x += g.w;
+    }
+  };
+  return { width, draw };
+}
+
+/** A creature and a muttered note, centred in a box, if the box is big enough to hold them. */
 function marginalia(pen: Pen, id: string, noteKey: string, cx: number, top: number, width: number, height: number, F: number, seed: number) {
   const c = pen.ink;
   const note = NOTES[noteKey];
   if (!note) return;
-  const fs = F * 0.8;
-  pen.font(fs, BODY, 'italic');
-  const lines = wrap(pen, note, () => width * 0.82);
-  const textH = lines.length * fs * 1.25;
+  const fs = F * 0.74;
+  const hand = scrawl(pen, fs, seed);
+  // wrap by the hand's own widths
+  const lines: string[] = [];
+  let cur = '';
+  for (const word of note.split(/\s+/)) {
+    const t = cur ? cur + ' ' + word : word;
+    if (cur && hand.width(t) > width * 0.82) (lines.push(cur), (cur = word));
+    else cur = t;
+  }
+  if (cur) lines.push(cur);
+  const lh = fs * 1.32;
+  const textH = lines.length * lh;
   const size = clamp(Math.min(width / 4.6, (height - textH - fs) / 1.45), 0, 92);
   if (size < 15) return;
   const total = size * 1.4 + fs * 0.9 + textH;
   const y0 = top + (height - total) * 0.5;
   drawCreature(c, creatureFor(id, seed), cx - size * 0.15, y0 + size * 1.3, size);
   c.save();
-  c.translate(cx, y0 + size * 1.4 + fs * 1.5);
+  c.translate(cx, y0 + size * 1.4 + fs * 1.6);
   c.rotate(-0.022);
-  c.textAlign = 'center';
-  c.fillStyle = 'rgba(112,50,28,0.88)';
-  pen.font(fs, BODY, 'italic');
-  lines.forEach((t, i) => c.fillText(t, 0, i * fs * 1.25));
+  c.textAlign = 'left';
+  c.fillStyle = 'rgba(104,46,26,0.9)';
+  lines.forEach((t, i) => hand.draw(t, 0, i * lh));
   c.restore();
 }
 
