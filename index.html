@@ -1,33 +1,89 @@
 <!doctype html>
 <html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/scutum.svg" />
-  <link rel="stylesheet" href="/src/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat+Alternates:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Trinitarian Heresy Detector</title>
-</head>
-
-<body>
-  <div id="header">
-    <a href="https://en.wikipedia.org/wiki/Trinity" target="_blank">
-      <img src="scutum.gif" class="logo" alt="Shield of the Trinity" />
-    </a>
-  </div>
-  <h1>Into which Trinitarian heresy hath ye fallen?</h1>
-  <p>
-    Test your theological and Christological firmness, if you dare! <br>
-    Want some help? <a href="https://www.usccb.org/beliefs-and-teachings/what-we-believe">Here's the text of the Nicene Creed.</a> <br>
-    Want to have some fun? Ignore it.
-  </p>
-  <br>
-  <div id="app"></div>
-  <script type="module" src="/src/main.ts"></script>
-</body>
-
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Into which Trinitarian heresy hath ye fallen?</title>
+    <meta name="description" content="A quiz in the form of an illuminated manuscript. Test your theological and Christological firmness, if you dare." />
+    <meta name="theme-color" content="#140b06" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://heresy.rachelshu.com/" />
+    <meta property="og:title" content="Into which Trinitarian heresy hath ye fallen?" />
+    <meta property="og:description" content="A quiz in the form of an illuminated manuscript. Test your theological and Christological firmness, if you dare." />
+    <meta property="og:image" content="https://heresy.rachelshu.com/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="ICON_SVG_HERE" />
+    <link rel="apple-touch-icon" href="ICON_PNG_HERE" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #140b06; overflow: hidden; overscroll-behavior: none; touch-action: none; user-select: none; -webkit-user-select: none; }
+      body { color: #e9dcc0; font-family: 'EB Garamond', Georgia, serif; -webkit-tap-highlight-color: transparent; }
+      #book { position: fixed; inset: 0; display: block; opacity: 0; transition: opacity 1.2s ease; touch-action: none; }
+      body.ready #book { opacity: 1; }
+      #hits { position: fixed; z-index: 2; }
+      .hit {
+        position: absolute; display: block; margin: 0; padding: 0; border: 0; background: transparent;
+        cursor: pointer; border-radius: 6px; outline: none; font: inherit; color: transparent;
+      }
+      .hit:focus-visible { box-shadow: 0 0 0 2px rgba(166, 40, 22, 0.65), 0 0 18px rgba(232, 190, 100, 0.35); }
+      #sound {
+        position: fixed; z-index: 3; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom));
+        width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(232, 194, 106, 0.35);
+        background: rgba(20, 11, 6, 0.55); color: #e8c26a; cursor: pointer; display: grid; place-items: center;
+        opacity: 0.6; transition: opacity 0.2s;
+      }
+      #sound:hover, #sound:focus-visible { opacity: 1; outline: none; }
+      #sound svg { width: 20px; height: 20px; }
+      #sound .off { display: none; }
+      #sound.muted .on { display: none; }
+      #sound.muted .off { display: block; }
+      #toast {
+        position: fixed; z-index: 6; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0;
+        background: rgba(30, 16, 8, 0.92); color: #f0dfb8; border: 1px solid rgba(232, 194, 106, 0.4);
+        padding: 10px 18px; border-radius: 4px; font-style: italic; font-size: 17px; pointer-events: none;
+        transition: opacity 0.3s, transform 0.3s; max-width: 80vw; text-align: center; word-break: break-word;
+      }
+      #toast.on { opacity: 1; transform: translate(-50%, 0); }
+      [hidden] { display: none !important; }
+      #card { position: fixed; inset: 0; z-index: 5; display: grid; place-items: center; padding: 16px; background: rgba(10, 5, 2, 0.78); }
+      #card .sheet { max-width: min(920px, 100%); display: grid; gap: 12px; justify-items: center; }
+      #card img { display: block; max-width: 100%; max-height: 68vh; border-radius: 3px; box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6); }
+      #card .hint { margin: 0; font-style: italic; font-size: 16px; color: #d9c79d; text-align: center; }
+      #card .row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+      #card button, #card a {
+        font: inherit; font-size: 17px; color: #f0dfb8; background: rgba(60, 32, 14, 0.9); border: 1px solid rgba(232, 194, 106, 0.45);
+        border-radius: 4px; padding: 9px 16px; min-height: 44px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
+      }
+      #card button:hover, #card a:hover, #card button:focus-visible, #card a:focus-visible { background: rgba(110, 30, 18, 0.95); outline: none; border-color: #e8c26a; }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      noscript { position: fixed; inset: 0; display: grid; place-items: center; font-size: 20px; padding: 2em; text-align: center; }
+    </style>
+  </head>
+  <body>
+    <h1 class="sr">Into which Trinitarian heresy hath ye fallen?</h1>
+    <canvas id="book" aria-hidden="true"></canvas>
+    <div id="hits" role="group" aria-label="Choices on this page"></div>
+    <div id="live" class="sr" aria-live="polite"></div>
+    <button id="sound" type="button" aria-pressed="true" aria-label="Sound is on">
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 0-5 2.6-5 6.2V13l-2 3.5h14L17 13V9.2C17 5.6 15 3 12 3z"/><path d="M10 19.5a2 2 0 0 0 4 0"/></svg>
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-3 0-5 2.6-5 6.2V13l-2 3.5h14L17 13V9.2C17 5.6 15 3 12 3z"/><path d="M10 19.5a2 2 0 0 0 4 0"/><path d="M4 4l16 16"/></svg>
+    </button>
+    <div id="card" hidden role="dialog" aria-modal="true" aria-label="Your verdict, as a picture to share">
+      <div class="sheet">
+        <img alt="" />
+        <p class="hint" hidden>To keep the picture, press and hold it, or right-click it.</p>
+        <div class="row">
+          <button type="button" data-do="image">Copy picture</button>
+          <button type="button" data-do="words">Copy words</button>
+          <button type="button" data-do="send">Send</button>
+          <a data-do="save">Save picture</a>
+          <button type="button" data-do="close">Close</button>
+        </div>
+      </div>
+    </div>
+    <div id="toast" role="status"></div>
+    <noscript>This book is bound with JavaScript. Kindly enable it, or confess elsewhere.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

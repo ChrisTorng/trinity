@@ -1,0 +1,578 @@
+// The whole quiz. Every page in the book is one of these nodes.
+// A question lists its answers; an answer either turns to another question or ends in a verdict.
+// `orthodox: true` marks the answer that stays on the Nicene road (it is what the score counts).
+
+/** Each seal is struck in its own wax (linear RGB for the shader). */
+export const WAX: Record<string, [number, number, number]> = {
+  anathema: [0.42, 0.025, 0.022], // vermilion
+  extra: [0.035, 0.03, 0.032], // black
+  schism: [0.17, 0.035, 0.26], // violet
+  jest: [0.05, 0.2, 0.07], // green, for motley
+  unum: [0.035, 0.09, 0.33], // blue
+  nihil: [0.5, 0.3, 0.05], // gold
+};
+
+export type Seal =
+  | 'anathema' // a Christian heresy, condemned by name
+  | 'extra' // outside the walls: another faith, or none
+  | 'schism' // not heresy, just a thousand-year argument
+  | 'jest' // you were being clever
+  | 'unum' // you tried to reconcile everyone
+  | 'nihil'; // nothing stands in the way
+
+/** `said` is the answer as a full sentence, for the facing page's record of the road. */
+export type Option = { label: string; to: string; orthodox?: boolean; said?: string };
+export type Question = { kind: 'q'; prompt: string; options: Option[]; gloss?: string };
+export type Verdict = { kind: 'r'; title: string; blurb: string; seal: Seal; when?: string };
+export type Node = Question | Verdict;
+
+export const ROOT = 'creed';
+
+export const SEALS: Record<Seal, { text: string; gloss: string }> = {
+  anathema: { text: 'ANATHEMA SIT', gloss: 'Let him be anathema.' },
+  extra: { text: 'EXTRA MUROS', gloss: 'Outside the walls.' },
+  schism: { text: 'SCHISMA', gloss: 'Not heresy. Schism.' },
+  jest: { text: 'NON SEQUITUR', gloss: 'It does not follow.' },
+  unum: { text: 'UT UNUM SINT', gloss: 'That they may be one.' },
+  nihil: { text: 'NIHIL OBSTAT', gloss: 'Nothing stands in the way.' },
+};
+
+export const QUIZ: Record<string, Node> = {
+  // ─── the road ────────────────────────────────────────────────────────────
+  creed: {
+    kind: 'q',
+    prompt:
+      'By reading further, you hereby consent to be treated as if you believe in (at least) one God, the Father Almighty, maker of heaven and earth, of all things visible and invisible.',
+    gloss: 'The first article of the Creed of Nicaea, AD 325.',
+    options: [
+      { label: 'I accept, and turn the page', to: 'word', orthodox: true, said: 'I believe in one God, the Father Almighty' },
+      { label: 'No. God is dead.', to: 'atheist', said: 'God is dead' },
+    ],
+  },
+  word: {
+    kind: 'q',
+    prompt:
+      'In the beginning was the Word, and the Word was with God, and the Word was God. To whom does “the Word” refer?',
+    gloss: 'John 1:1',
+    options: [
+      { label: 'God the Father', to: 'jewish', said: 'The Word is God the Father' },
+      { label: 'Jesus Christ', to: 'son', orthodox: true, said: 'The Word is Jesus Christ' },
+      { label: 'The Holy Spirit', to: 'essene', said: 'The Word is the Holy Spirit' },
+      { label: 'Melchizedek', to: 'melchizedek', said: 'The Word is Melchizedek' },
+    ],
+  },
+  melchizedek: {
+    kind: 'q',
+    prompt: 'Wait. Who?',
+    gloss: 'Priest-king of Salem, Genesis 14. Brought out bread and wine, then left the story.',
+    options: [
+      { label: 'A manifestation of the Holy Spirit', to: 'hieracite', said: 'Melchizedek is a manifestation of the Holy Spirit' },
+      { label: 'Jesus Christ, in an earlier appearance', to: 'sethian', said: 'Melchizedek is Jesus Christ, in an earlier appearance' },
+      { label: 'A heavenly power greater than Christ', to: 'melchizedekian', said: 'Melchizedek is a heavenly power greater than Christ' },
+    ],
+  },
+  son: {
+    kind: 'q',
+    prompt: 'Was Jesus Christ the Son of God?',
+    options: [
+      { label: 'Yes', to: 'kids', orthodox: true, said: 'Yes, Jesus is the Son of God' },
+      { label: 'No', to: 'messiah', said: 'No, Jesus is not the Son of God' },
+      { label: 'He did not even exist', to: 'otherfaith', said: 'Jesus did not even exist' },
+    ],
+  },
+  messiah: {
+    kind: 'q',
+    prompt: 'Was Jesus the Messiah?',
+    options: [
+      { label: 'Yes', to: 'ebionite', said: 'Yes, Jesus was the Messiah' },
+      { label: 'No, he was a very naughty boy', to: 'prophet', said: 'No, he was not the Messiah, he was a very naughty boy' },
+    ],
+  },
+  prophet: {
+    kind: 'q',
+    prompt: 'Was Jesus a prophet?',
+    options: [
+      { label: 'Yes', to: 'abrahamic', said: 'Yes, Jesus was a prophet' },
+      { label: 'No', to: 'existed', said: 'No, Jesus was not a prophet' },
+    ],
+  },
+  existed: {
+    kind: 'q',
+    prompt: 'Did Jesus exist historically?',
+    options: [
+      { label: 'Yes', to: 'unitarian', said: 'Yes, Jesus existed historically' },
+      { label: 'Irrelevant', to: 'uu', said: 'Whether Jesus existed is irrelevant' },
+      { label: 'No', to: 'mythicist', said: 'No, Jesus never existed' },
+    ],
+  },
+  kids: {
+    kind: 'q',
+    prompt: 'Does God have any other kids?',
+    options: [
+      { label: 'No', to: 'became', orthodox: true, said: 'No, God has no other children' },
+      { label: 'Yes: aeons, and a demiurge or two', to: 'gnostic', said: 'God has other children: aeons, and a demiurge or two' },
+      { label: 'The peacemakers', to: 'smartass', said: 'God’s other children are the peacemakers' },
+      { label: 'Yes, we are all his spirit children', to: 'lds', said: 'We are all God’s spirit children' },
+    ],
+  },
+  became: {
+    kind: 'q',
+    prompt: 'When did Jesus become the Son of God?',
+    options: [
+      { label: 'Before time began, though there was when he was not', to: 'arian', said: 'He became the Son before time began, though there was when he was not' },
+      { label: 'He always has been', to: 'born', orthodox: true, said: 'He has always been the Son of God' },
+      { label: 'At his conception', to: 'socinian', said: 'He became the Son of God at his conception' },
+      { label: 'At his baptism', to: 'adoptionist', said: 'He became the Son of God at his baptism' },
+    ],
+  },
+  born: {
+    kind: 'q',
+    prompt: 'When was Jesus born?',
+    options: [
+      { label: 'Begotten of the Father, before all ages', to: 'incarnate', orthodox: true, said: 'He was begotten of the Father, before all ages' },
+      { label: 'Around the year 0', to: 'confused', said: 'Jesus was born around the year 0' },
+      { label: 'Somewhere between 6 and 4 BC', to: 'scholar', said: 'Jesus was born somewhere between 6 and 4 BC' },
+    ],
+  },
+  incarnate: {
+    kind: 'q',
+    prompt: 'By whom was Jesus made incarnate of the Virgin Mary?',
+    options: [
+      { label: 'God the Father', to: 'hellenist', said: 'He was made incarnate by God the Father' },
+      { label: 'God the Son', to: 'heinlein', said: 'He was made incarnate by God the Son' },
+      { label: 'The Holy Spirit', to: 'theotokos', orthodox: true, said: 'He was made incarnate by the Holy Spirit' },
+    ],
+  },
+  theotokos: {
+    kind: 'q',
+    prompt: 'Then is Mary the Mother of God?',
+    gloss: 'Settled at Ephesus, AD 431, after a riot.',
+    options: [
+      { label: 'Yes: Theotokos, the God-bearer', to: 'natures', orthodox: true, said: 'Yes, Mary is Theotokos, the God-bearer' },
+      { label: 'Mother of Christ. Not of God.', to: 'nestorian', said: 'Mary is the mother of Christ, not of God' },
+      { label: 'She was a pipe, and the Word ran through her like water', to: 'valentinian', said: 'Mary was a pipe, and the Word ran through her like water' },
+    ],
+  },
+  natures: {
+    kind: 'q',
+    prompt: 'Did Jesus have a human mind?',
+    gloss: 'Chalcedon, AD 451: two natures, unconfused, unchanged, undivided, inseparable.',
+    options: [
+      { label: 'Yes. Fully God and fully man.', to: 'wills', orthodox: true, said: 'Yes, he had a human mind: fully God and fully man' },
+      { label: 'No. The divine Word took the place of his mind.', to: 'apollinarian', said: 'No, the divine Word took the place of his mind' },
+      { label: 'His humanity dissolved in the divine, like honey in the sea', to: 'eutychian' },
+    ],
+  },
+  wills: {
+    kind: 'q',
+    prompt: 'And how many wills had he?',
+    gloss: 'Third Council of Constantinople, AD 680–81.',
+    options: [
+      { label: 'Two, divine and human, the human freely following the divine', to: 'cross', orthodox: true, said: 'He had two wills, divine and human, the human freely following the divine' },
+      { label: 'One. A single divine will.', to: 'monothelite', said: 'He had one will, a single divine will' },
+    ],
+  },
+  cross: {
+    kind: 'q',
+    prompt: 'Who suffered on the cross?',
+    options: [
+      { label: 'God the Son, in his human nature', to: 'analogy', orthodox: true, said: 'God the Son suffered on the cross, in his human nature' },
+      { label: 'God the Father', to: 'patripassian', said: 'God the Father suffered on the cross' },
+      { label: 'Nobody. He only seemed to have a body.', to: 'docetist', said: 'Nobody suffered: he only seemed to have a body' },
+      { label: 'Simon of Cyrene, after a switch', to: 'basilidean', said: 'Simon of Cyrene suffered on the cross, after a switch' },
+    ],
+  },
+  analogy: {
+    kind: 'q',
+    prompt: 'A child asks you to explain the Trinity. You say it is like…',
+    gloss: 'With apologies to St. Patrick.',
+    options: [
+      { label: '…a shamrock: three leaves, one plant', to: 'partialist', said: 'The Trinity is like a shamrock: three leaves, one plant' },
+      { label: '…water: ice, liquid and steam', to: 'modalist', said: 'The Trinity is like water: ice, liquid and steam' },
+      { label: '…the sun, its light, and its heat', to: 'arian', said: 'The Trinity is like the sun, its light, and its heat' },
+      { label: '…three friends on one committee', to: 'tritheist', said: 'The Trinity is like three friends on one committee' },
+      { label: '…nothing. Please do not make me do this.', to: 'divine', orthodox: true, said: 'The Trinity is like nothing. Please do not make me do this.' },
+    ],
+  },
+  divine: {
+    kind: 'q',
+    prompt: 'Is the Holy Spirit God?',
+    gloss: 'First Council of Constantinople, AD 381.',
+    options: [
+      { label: 'Yes: the Lord, the giver of life, worshipped with the Father and the Son', to: 'spirit', orthodox: true, said: 'Yes, the Holy Spirit is God: the Lord, the giver of life' },
+      { label: 'No. A creature: the chief of the ministering spirits.', to: 'pneumatomachian', said: 'No, the Spirit is a creature: the chief of the ministering spirits' },
+    ],
+  },
+  spirit: {
+    kind: 'q',
+    prompt: 'And the Holy Spirit proceeds from…',
+    gloss: 'One Latin word: filioque. A thousand years and counting.',
+    options: [
+      { label: '…the Father', to: 'eastern', said: 'The Spirit proceeds from the Father' },
+      { label: '…the Father and the Son', to: 'mystery', orthodox: true, said: 'The Spirit proceeds from the Father and the Son' },
+      { label: '…the Father, through the Son', to: 'florence', said: 'The Spirit proceeds from the Father, through the Son' },
+    ],
+  },
+  mystery: {
+    kind: 'q',
+    prompt: 'Do you feel like you understand the Trinity now?',
+    options: [
+      { label: 'No. It is an ineffable mystery.', to: 'grace', orthodox: true, said: 'No, I do not understand the Trinity. It is an ineffable mystery.' },
+      { label: 'Yes! I can feel it in my bones.', to: 'messalian', said: 'Yes, I understand the Trinity! I can feel it in my bones.' },
+    ],
+  },
+
+  // ─── an appendix: not Trinitarian, but while we have you here ────────────
+  grace: {
+    kind: 'q',
+    prompt: 'Can you, by your own free will and without the help of grace, choose the good and keep the commandments?',
+    gloss: 'An appendix. Not strictly Trinitarian, but while we have you here.',
+    options: [
+      { label: 'No. Without grace, nothing.', to: 'ministers', orthodox: true, said: 'No, I cannot choose the good without grace' },
+      { label: 'Yes. What I ought to do, I can do.', to: 'pelagian', said: 'Yes, what I ought to do, I can do without grace' },
+    ],
+  },
+  ministers: {
+    kind: 'q',
+    prompt: 'The priest who baptised you turns out to have been a scoundrel. Was your baptism valid?',
+    options: [
+      { label: 'Yes. The sacrament is Christ’s, not the priest’s.', to: 'icons', orthodox: true, said: 'Yes, my baptism was valid: the sacrament is Christ’s, not the priest’s' },
+      { label: 'No. Do it again, properly this time.', to: 'donatist', said: 'No, my baptism was not valid. Do it again.' },
+    ],
+  },
+  icons: {
+    kind: 'q',
+    prompt: 'May one paint a picture of Christ and venerate it?',
+    gloss: 'Second Council of Nicaea, AD 787.',
+    options: [
+      { label: 'Yes. The honour passes to the one depicted.', to: 'faith', orthodox: true, said: 'Yes, one may venerate a picture of Christ: the honour passes to the one depicted' },
+      { label: 'No. Smash them.', to: 'iconoclast', said: 'No, one may not paint Christ. Smash them.' },
+    ],
+  },
+
+  // ─── outside the walls ──────────────────────────────────────────────────
+  atheist: {
+    kind: 'r',
+    seal: 'extra',
+    title: 'Atheist',
+    blurb:
+      'Atheists do not believe in God, sometimes insistently so. Nietzsche meant it as a diagnosis, not a boast. (Come on, pick a more interesting path.)',
+  },
+  jewish: {
+    kind: 'r',
+    seal: 'extra',
+    title: 'A Normal Jew',
+    blurb:
+      'You don’t put up with any of this resurrection stuff. Judaism, the faith from which Christianity grew, holds to one God and still awaits the Messiah, but does not recognise Jesus as that Messiah or as divine.',
+  },
+  essene: {
+    kind: 'r',
+    seal: 'extra',
+    title: 'Pre-Christian Judeo-Millennialist',
+    blurb:
+      'Like the sects of Jesus’ own time, such as the Essenes who kept the Dead Sea Scrolls, you expect a heavenly deliverer and the end of the age, but you do not think it was him.',
+  },
+  otherfaith: {
+    kind: 'r',
+    seal: 'extra',
+    title: 'Member of Some Other Religion',
+    blurb:
+      'If Jesus never existed, you are outside the realm of Christian heresy altogether, and into the realm of other religions and philosophies. Honestly, it is quieter out there.',
+  },
+  abrahamic: {
+    kind: 'r',
+    seal: 'extra',
+    title: 'Abrahamic Monotheist',
+    blurb:
+      'You’re a person of the Book, mashallah! Islam and the Bahá’í Faith both honour Jesus as a prophet and a great teacher, but not as God, and not as the Son of God.',
+  },
+  uu: {
+    kind: 'r',
+    seal: 'extra',
+    title: 'Unitarian Universalist',
+    blurb:
+      'Unitarian Universalism is a liberal religion with no creed to sign. It draws on many traditions and asks its members for a free and responsible search for truth and meaning. You were never going to answer this quiz the expected way.',
+  },
+  mythicist: {
+    kind: 'r',
+    seal: 'extra',
+    title: 'Christ Myth Theorist',
+    blurb:
+      'You hold that Jesus was a story and never a man. This is a minority view even among secular historians, nearly all of whom think there was a Jewish preacher from Galilee who was crucified under Pontius Pilate. They just disagree about everything else.',
+  },
+  scholar: {
+    kind: 'r',
+    seal: 'extra',
+    title: 'Historical-Critical Scholar',
+    blurb:
+      'You read the Gospels as ancient documents and noticed that Herod the Great, who was alive at the Nativity, died around 4 BC. Correct, and completely beside the point the Creed was making. The footnotes are very good.',
+  },
+
+  // ─── Melchizedek, and other deep cuts ────────────────────────────────────
+  hieracite: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Hieracite',
+    when: 'Egypt, c. AD 300',
+    blurb:
+      'Hieracas of Leontopolis taught that Melchizedek was the Holy Spirit. He was also a celibate, a calligrapher, and reportedly knew the whole Bible by heart. Epiphanius filed him under heresies anyway.',
+  },
+  sethian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Sethian',
+    when: 'Second century AD',
+    blurb:
+      'The Sethians were a Gnostic school who traced a hidden, spiritual race back to Seth, third son of Adam. One of their texts, found at Nag Hammadi in 1945, identifies Melchizedek with Jesus Christ.',
+  },
+  melchizedekian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Melchizedekian',
+    when: 'Rome, c. AD 200',
+    blurb:
+      'A small sect around Theodotus the Banker held that Melchizedek was a heavenly power, and greater than Christ, who was merely made in his image. Hebrews 7 says he has “neither beginning of days, nor end of life”, and they took it very seriously.',
+  },
+  ebionite: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Ebionite',
+    when: 'First to fourth centuries AD',
+    blurb:
+      'The Ebionites were early Jewish Christians who kept the Law of Moses. They held Jesus to be the Messiah, but a man, chosen for his righteousness, not God.',
+  },
+  unitarian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Christian Unitarian',
+    when: 'Sixteenth century onward',
+    blurb:
+      'God is one person, not three. Christian Unitarians follow Jesus as a teacher, a moral example, and perhaps more than a man, but not as God incarnate. Michael Servetus was burned for it in Geneva in 1553, by Protestants.',
+  },
+  gnostic: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Gnostic',
+    when: 'Second century AD',
+    blurb:
+      'Salvation comes through secret knowledge, gnosis. The material world is a botched job by a lesser god, the demiurge, and the true God is distant, unknowable, and surrounded by emanations called aeons. You probably have a podcast.',
+  },
+  smartass: {
+    kind: 'r',
+    seal: 'jest',
+    title: 'Smartass',
+    blurb:
+      'Not a formal theological position, but you do know your scripture. “Blessed are the peacemakers, for they shall be called the children of God.” Matthew 5:9. Fine. Fine.',
+  },
+  lds: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Latter-day Saint',
+    when: 'New York, 1830',
+    blurb:
+      'The Church of Jesus Christ of Latter-day Saints teaches that every human is a spirit child of Heavenly Father, that Jesus is the firstborn of those spirits, and that the Father, Son and Holy Ghost are three distinct beings united in purpose.',
+  },
+  arian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Arian',
+    when: 'Alexandria, AD 318',
+    blurb:
+      'Arius taught that the Son was the first and greatest of God’s creations, divine but not eternal: “there was when he was not.” The Council of Nicaea condemned it in 325, and the rest of the fourth century was spent fighting about it anyway.',
+  },
+  socinian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Socinian',
+    when: 'Poland, 1600s',
+    blurb:
+      'Faustus Socinus taught that Christ did not exist before his conception: a man, miraculously born, raised and exalted by God to be the saviour of mankind. Not eternal, not God, and not, in the end, welcome in Kraków.',
+  },
+  adoptionist: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Adoptionist',
+    when: 'Rome, c. AD 190',
+    blurb:
+      'Jesus was born a mere man and became the Son of God when the Spirit descended on him at the Jordan. Theodotus the Cobbler brought the idea to Rome around 190 and Pope Victor excommunicated him for it.',
+  },
+  confused: {
+    kind: 'r',
+    seal: 'jest',
+    title: 'Merely Confused',
+    blurb:
+      'Trick question. In the Nicene view the Son was begotten of the Father before all ages, and was merely incarnate of the Virgin Mary, not born unto her. Despite what you may have read elsewhere, such as in, I don’t know, the Gospels. It’s a bit annoying. Also, there was no year 0.',
+  },
+  hellenist: {
+    kind: 'r',
+    seal: 'jest',
+    title: 'Hellenist',
+    blurb:
+      'You are thinking of Zeus, who was forever turning up as a swan or a shower of gold to father demigods. Christian theology has never been that kind of story.',
+  },
+  heinlein: {
+    kind: 'r',
+    seal: 'jest',
+    title: 'Heinleinist',
+    blurb:
+      '“I know where I came from, but where did all you zombies come from?” So asks the narrator of Robert Heinlein’s “—All You Zombies—”, who is his own father. And mother. A wonderful story. Not a creed.',
+  },
+
+  // ─── the Christological councils ─────────────────────────────────────────
+  nestorian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Nestorian',
+    when: 'Constantinople, AD 428',
+    blurb:
+      'Nestorius, Archbishop of Constantinople, would call Mary Christotokos, mother of Christ, but not Theotokos, mother of God. The Council of Ephesus took this to mean two persons in Christ and deposed him. His followers took the faith along the Silk Road to China.',
+  },
+  valentinian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Valentinian',
+    when: 'Rome, c. AD 140',
+    blurb:
+      'Valentinus nearly became bishop of Rome. According to Irenaeus, his school taught that Christ passed through Mary “as water through a pipe”, taking nothing from her. A pipe is not a mother, said everyone else.',
+  },
+  apollinarian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Apollinarian',
+    when: 'Laodicea, AD 360s',
+    blurb:
+      'Apollinaris taught that Christ had a human body and soul, but that the divine Word took the place of the human mind. Gregory of Nazianzus answered: “What has not been assumed has not been healed.” If he had no human mind, ours is not saved.',
+  },
+  eutychian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Eutychian',
+    when: 'Constantinople, AD 448',
+    blurb:
+      'The monk Eutyches taught that after the union Christ had a single nature, the humanity absorbed into the divinity like a drop of honey into the sea. Chalcedon condemned it in 451, though much of Egypt and Syria never accepted the wording, and their churches still do not.',
+  },
+
+  monothelite: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Monothelite',
+    when: 'Constantinople, AD 638',
+    blurb:
+      'Two natures, but one will: a compromise the Emperor Heraclius promoted to win back the churches that had rejected Chalcedon. Maximus the Confessor had his tongue and right hand cut off for opposing it. The council of 680–81 sided with Maximus, and anathematised a dead pope, Honorius, for good measure.',
+  },
+
+  // ─── the cross ───────────────────────────────────────────────────────────
+  patripassian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Patripassian',
+    when: 'Rome, c. AD 200',
+    blurb:
+      'If the Father, Son and Spirit are one person, the Father suffered on the cross. Tertullian accused Praxeas of having crucified the Father and driven out the Holy Spirit.',
+  },
+  docetist: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Docetist',
+    when: 'First century onward',
+    blurb:
+      'From the Greek dokein, “to seem”. Christ only seemed to have a body, seemed to suffer, seemed to die. Ignatius of Antioch, on his way to be eaten by lions, pointed out that it was a strange thing to die for if nothing really happened.',
+  },
+  basilidean: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Basilidean',
+    when: 'Alexandria, c. AD 130',
+    blurb:
+      'According to Irenaeus, the followers of Basilides taught that Simon of Cyrene was crucified in Jesus’ place, while Jesus stood by and laughed. The most elaborate alibi in the history of religion.',
+  },
+  partialist: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Partialist',
+    blurb:
+      'A shamrock leaf is a third of a shamrock. The Father is not a third of God; each person is fully God. St. Patrick, it is said, used the shamrock anyway, and Ireland turned out fine.',
+  },
+  modalist: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Modalist',
+    when: 'Rome, c. AD 215',
+    blurb:
+      'Also called Sabellianism: one God showing up in three modes, like water as ice, liquid and steam, or one actor in three masks. But the Son prays to the Father, and it is hard to pray to yourself in a different hat.',
+  },
+  tritheist: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Tritheist',
+    when: 'Alexandria, sixth century',
+    blurb:
+      'Three persons, three natures, three gods: a committee. John Philoponus, a brilliant physicist who anticipated the theory of impetus, followed his logic to three divinities and was condemned for it after his death.',
+  },
+
+  pneumatomachian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Pneumatomachian',
+    when: 'Asia Minor, AD 360s',
+    blurb:
+      'The Pneumatomachi, “fighters against the Spirit”, accepted that the Son was God but held the Holy Spirit to be a creature. The Council of Constantinople answered them in 381 by lengthening the Creed: the Spirit is “the Lord, the giver of life”, worshipped and glorified with the Father and the Son.',
+  },
+
+  // ─── the last fork ───────────────────────────────────────────────────────
+  eastern: {
+    kind: 'r',
+    seal: 'schism',
+    title: 'Eastern Orthodox',
+    when: 'Constantinople, 1054',
+    blurb:
+      'Not a heretic at all, at least not in your own Church’s eyes. The original Creed says the Spirit proceeds “from the Father”. The West added filioque, “and the Son”, and Rome and Constantinople have been divided over it since 1054.',
+  },
+  florence: {
+    kind: 'r',
+    seal: 'unum',
+    title: 'Ecumenist',
+    when: 'Florence, 1439',
+    blurb:
+      'From the Father, through the Son: the formula the Council of Florence used to reunite East and West in 1439. Every bishop signed but one, Mark of Ephesus. Then the delegates went home, and their congregations sided with Mark.',
+  },
+  messalian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Messalian',
+    when: 'Mesopotamia, fourth century',
+    blurb:
+      'The Messalians, “those who pray”, held that the Trinity could be perceived with the senses and that it united itself with the souls of the perfect. If you can feel the Trinity in your bones, the councils would like a word.',
+  },
+  pelagian: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Pelagian',
+    when: 'Rome, c. AD 400',
+    blurb:
+      'Pelagius, a British monk appalled by Roman morals, taught that Adam’s sin harmed only Adam, and that anyone can choose not to sin if they try hard enough. Augustine spent his last twenty years arguing otherwise. Condemned at Carthage in 418, and it remains the most popular heresy among people with good habits.',
+  },
+  donatist: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Donatist',
+    when: 'Carthage, AD 311',
+    blurb:
+      'After Diocletian’s persecution, the Donatists of North Africa refused the sacraments of any clergy who had handed over the scriptures to be burned, or who had been ordained by one who did. The rest of the Church held that a sacrament does not depend on the holiness of the man performing it, which is just as well.',
+  },
+  iconoclast: {
+    kind: 'r',
+    seal: 'anathema',
+    title: 'Iconoclast',
+    when: 'Constantinople, AD 726',
+    blurb:
+      'The Emperor Leo III had the image of Christ taken down from the palace gate, and for most of the next century Byzantium broke its icons. The Second Council of Nicaea restored them in 787: the honour paid to an image passes to the one it shows. This book, you will have noticed, is illustrated.',
+  },
+  faith: {
+    kind: 'r',
+    seal: 'nihil',
+    title: 'Of the True Faith',
+    blurb:
+      'Sola fide, indeed! Congratulations: you have successfully navigated every major Christological heresy, and an appendix besides, in line with the Nicene Creed as the Catholic Church recites it, filioque and all. You do not understand the Trinity, and that is precisely the right answer.',
+  },
+};
