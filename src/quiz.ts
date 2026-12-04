@@ -127,11 +127,12 @@ export const QUIZ: Record<string, Node> = {
   },
   born: {
     kind: 'q',
-    prompt: 'When was Jesus born?',
+    prompt: 'The Son of God was born twice: once of the Father, and once of the Virgin Mary. When was the first?',
+    gloss: 'The Creed calls the first “begotten”.',
     options: [
       { label: 'Begotten of the Father, before all ages', to: 'incarnate', orthodox: true, said: 'He was begotten of the Father, before all ages' },
-      { label: 'Around the year 0', to: 'confused', said: 'Jesus was born around the year 0' },
-      { label: 'Somewhere between 6 and 4 BC', to: 'scholar', said: 'Jesus was born somewhere between 6 and 4 BC' },
+      { label: 'Around the year 0', to: 'confused', said: 'His first birth was around the year 0' },
+      { label: 'Somewhere between 6 and 4 BC', to: 'scholar', said: 'His first birth was somewhere between 6 and 4 BC' },
     ],
   },
   incarnate: {
@@ -305,7 +306,7 @@ export const QUIZ: Record<string, Node> = {
     seal: 'extra',
     title: 'Historical-Critical Scholar',
     blurb:
-      'You read the Gospels as ancient documents and noticed that Herod the Great, who was alive at the Nativity, died around 4 BC. Correct, and completely beside the point the Creed was making. The footnotes are very good.',
+      'You read the Gospels as ancient documents and noticed that Herod the Great, who was alive at the Nativity, died around 4 BC. Correct about his second birth, and completely beside the point: the question asked about the first. The footnotes are very good.',
   },
 
   // ─── Melchizedek, and other deep cuts ────────────────────────────────────
@@ -401,7 +402,7 @@ export const QUIZ: Record<string, Node> = {
     seal: 'jest',
     title: 'Merely Confused',
     blurb:
-      'Not wrong, exactly. The Creed gives the Son two births: begotten of the Father before all ages, and, in time, incarnate of the Virgin Mary. The question was after the first one, and you answered the second. Also, there was no year 0: the calendar goes straight from 1 BC to AD 1.',
+      'That was his second birth, of the Virgin Mary. The first came before all ages: the Son is begotten of the Father, and there was never a when he was not. Also, there was no year 0. The calendar goes straight from 1 BC to AD 1.',
   },
   hellenist: {
     kind: 'r',
