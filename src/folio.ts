@@ -27,10 +27,10 @@ export type Art = {
   scale: number;
 };
 
-const INK = 'rgb(38,27,20)';
+const INK = 'rgb(16,11,8)';
 const RUBRIC = 'rgb(166,40,22)';
 const LAPIS = 'rgb(26,48,128)';
-const FADED = 'rgba(48,34,24,0.74)';
+const FADED = 'rgba(30,21,15,0.86)';
 const GOLD_FLAT = 'rgb(190,142,52)';
 
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
@@ -823,12 +823,14 @@ function marginalia(pen: Pen, id: string, noteKey: string, cx: number, top: numb
   const lh = fs * 1.32;
   const textH = lines.length * lh;
   const size = clamp(Math.min(width / 4.6, (height - textH - fs) / 1.45), 0, 92);
-  if (size < 15) return;
-  const total = size * 1.4 + fs * 0.9 + textH;
-  const y0 = top + (height - total) * 0.5;
-  drawCreature(c, creatureFor(id, seed), cx - size * 0.15, y0 + size * 1.3, size);
+  // when the road fills the page there is no room for a creature, but the note can still go at the foot
+  const beast = size >= 28;
+  if (!beast && height < textH + fs * 1.2) return;
+  const total = beast ? size * 1.4 + fs * 0.9 + textH : textH;
+  const y0 = top + (height - total) * (beast ? 0.5 : 0.7);
+  if (beast) drawCreature(c, creatureFor(id, seed), cx - size * 0.15, y0 + size * 1.3, size);
   c.save();
-  c.translate(cx, y0 + size * 1.4 + fs * 1.6);
+  c.translate(cx, beast ? y0 + size * 1.4 + fs * 1.6 : y0 + fs * 0.8);
   c.rotate(-0.022);
   c.textAlign = 'left';
   c.fillStyle = 'rgba(104,46,26,0.9)';
@@ -1315,7 +1317,7 @@ function treePage(pen: Pen, path: string[], hover: string | null, rnd: () => num
   };
   const inkLine = (p: Path2D, wid: number, a = 0.75) => {
     ink.save();
-    ink.strokeStyle = `rgba(38,27,20,${a})`;
+    ink.strokeStyle = `rgba(16,11,8,${a})`;
     ink.lineWidth = wid;
     ink.stroke(p);
     ink.restore();
@@ -1553,7 +1555,7 @@ function versoPage(pen: Pen, spec: Spec, rnd: () => number, seedN: number) {
       return { n: s.n, lines, off: s.off };
     });
     used = F * 1.9 + rows.reduce((a, r) => a + r.lines.length * f * 1.22 + f * 0.38, 0);
-    if (used <= avail * (steps.length > 9 ? 0.98 : 0.7)) break;
+    if (used <= avail * (steps.length > 15 ? 0.9 : steps.length > 9 ? 0.84 : 0.7)) break;   // a long road still leaves a line or two for the scribe
     f *= 0.93;
   }
   pen.font(F * 0.62, BODY, '', '600');

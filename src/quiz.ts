@@ -5,7 +5,7 @@
 /** Each seal is struck in its own wax (linear RGB for the shader). */
 export const WAX: Record<string, [number, number, number]> = {
   anathema: [0.42, 0.025, 0.022], // vermilion
-  extra: [0.035, 0.03, 0.032], // black
+  extra: [0.2, 0.095, 0.042], // brown sealing wax, plain and unglamorous
   schism: [0.17, 0.035, 0.26], // violet
   jest: [0.05, 0.2, 0.07], // green, for motley
   unum: [0.035, 0.09, 0.33], // blue
@@ -116,8 +116,8 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'Does God have any other kids?',
     options: [
       { label: 'No: only-begotten means only', to: 'became', orthodox: true, said: 'No, God has no other children: only-begotten means only' },
-      { label: 'Aeons, archons, and a demiurge or two', to: 'gnostic', said: 'God has other children: aeons, archons, and a demiurge or two' },
-      { label: 'The peacemakers', to: 'smartass', said: 'God’s other children are the peacemakers' },
+      { label: 'Yes, Jesus has a Chinese brother', to: 'taiping', said: 'Yes, Jesus has a Chinese brother' },
+      { label: 'The peacemakers (was it cheesemakers?)', to: 'smartass', said: 'God’s other children are the peacemakers (or was it the cheesemakers?)' },
       { label: 'We are all his children', to: 'lds', said: 'We are all God’s children' },
     ],
   },
@@ -357,13 +357,13 @@ export const QUIZ: Record<string, Node> = {
     blurb:
       'God is one person, not three. Christian Unitarians follow Jesus as a teacher, a moral example, and perhaps more than a man, but not as God incarnate. Michael Servetus was burned for it in Geneva in 1553, by Protestants.',
   },
-  gnostic: {
+  taiping: {
     kind: 'r',
     seal: 'anathema',
-    title: 'Gnostic',
-    when: 'Second century AD',
+    title: 'Taiping Rebel',
+    when: 'Guangxi, 1851',
     blurb:
-      'Salvation comes through secret knowledge, gnosis. The material world is a botched job by a lesser god, the demiurge, and the true God is distant, unknowable, and surrounded by emanations called aeons. You probably have a podcast.',
+      'Hong Xiuquan failed the imperial examinations a third time, fell into a fever, and dreamed of a heavenly father and an elder brother. Years later a missionary tract told him who they were: God, and Jesus, which made Hong the younger son. His Taiping Heavenly Kingdom held Nanjing for eleven years, and the war to put it down killed some twenty million people.',
   },
   smartass: {
     kind: 'r',

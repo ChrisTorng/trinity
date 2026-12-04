@@ -147,6 +147,7 @@ void main(){
   vec4 ink=front?inkF:(uHasBack>.5?inkB:inkF);
   vec4 mat=front?matF:(uHasBack>.5?matB:matF);
   vec3 L; vec3 li=candle(vPos,N,L);
+  li=max(li,CANDLE*1.25*uFlicker);   // the far corners stay legible: the candle is mood, not a reading lamp
   float spec=0.; vec3 col;
 
   // the title is written in as you watch
@@ -157,13 +158,13 @@ void main(){
   }
 
   if(lettered){
-    float a=ink.a*rev;
+    float a=clamp(ink.a*1.25,0.,1.)*rev;   // fill in the antialiased edges: thin strokes read as ink, not as grey
     // iron-gall ink soaks into the skin: a faint halo and uneven density
     float haloF=textureLod(uInk,vUv,2.5).a, haloB=textureLod(uBInk,uv,2.5).a;
     float halo=(front?haloF:haloB)*rev;
-    vec3 inkc=toLin(ink.rgb+1e-4)*(.86+.28*vnoise(p*.6));
+    vec3 inkc=toLin(ink.rgb+1e-4)*(.85+.2*vnoise(p*.6));
     alb=mix(alb,alb*vec3(.86,.80,.72),clamp(halo-a,0.,1.)*.55);
-    alb=mix(alb,inkc,a*.94);
+    alb=mix(alb,inkc,a*.97);
     // ruled lines and pricking are already in the ink; gold is in the mat
     float g=mat.g*rev;
     if(g>.002){

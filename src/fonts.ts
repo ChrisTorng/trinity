@@ -1,6 +1,7 @@
 // Fonts are bundled into the page so the book reads the same offline and inside any frame.
-import garamond from '@fontsource/eb-garamond/files/eb-garamond-latin-400-normal.woff2?url';
-import garamondItalic from '@fontsource/eb-garamond/files/eb-garamond-latin-400-italic.woff2?url';
+// The text face is EB Garamond Medium, registered as the regular weight: the Regular is too thin to read on vellum by candlelight.
+import garamond from '@fontsource/eb-garamond/files/eb-garamond-latin-500-normal.woff2?url';
+import garamondItalic from '@fontsource/eb-garamond/files/eb-garamond-latin-500-italic.woff2?url';
 import garamondSemi from '@fontsource/eb-garamond/files/eb-garamond-latin-600-normal.woff2?url';
 import uncial from '@fontsource/uncial-antiqua/files/uncial-antiqua-latin-400-normal.woff2?url';
 

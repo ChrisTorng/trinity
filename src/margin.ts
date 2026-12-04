@@ -28,6 +28,7 @@ export const NOTES: Record<string, string> = {
   icons: 'I drew the snail. Venerate it not.',
   // verdicts: by name where there is one, otherwise by seal
   basilidean: 'Crucifixion? Line on the left, one cross each.',
+  florence: 'That would be an ecumenical matter.',
   anathema: 'Take it up with the council. I am only the scribe.',
   extra: 'The door is not locked. I looked.',
   schism: 'Splitters!',
