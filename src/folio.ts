@@ -941,7 +941,20 @@ function questionPage(pen: Pen, path: string[], hover: string | null, rnd: () =>
       ops.push(() => {
         pen.font(F * 0.82, BODY, 'italic');
         pen.ink.fillStyle = RUBRIC;
-        gl.forEach((t, i) => pen.ink.fillText(t, m.l, gy + F * 1.12 * (i + 0.85)));
+        gl.forEach((t, i) => {
+          const ly = gy + F * 1.12 * (i + 0.85);
+          pen.ink.fillText(t, m.l, ly);
+          const L = q.glossLink;
+          const at = L ? t.indexOf(L.text) : -1;
+          if (!L || at < 0) return;
+          // a hairline under the phrase, faint until hovered
+          const x0 = m.l + pen.measure(t.slice(0, at)), lw = pen.measure(L.text);
+          pen.ink.save();
+          pen.ink.globalAlpha = hover === 'gloss-link' ? 0.9 : 0.4;
+          pen.ink.fillRect(x0, ly + F * 0.14, lw, 0.8);
+          pen.ink.restore();
+          hits.push({ key: 'gloss-link', kind: 'link', href: L.href, label: L.label, x: x0 - 3, y: ly - F * 0.85, w: lw + 6, h: F * 1.15 });
+        });
       });
       y = gy + gl.length * F * 1.12;
     }

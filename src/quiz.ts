@@ -22,7 +22,8 @@ export type Seal =
 
 /** `said` is the answer as a full sentence, for the facing page's record of the road. */
 export type Option = { label: string; to: string; orthodox?: boolean; said?: string };
-export type Question = { kind: 'q'; prompt: string; options: Option[]; gloss?: string };
+/** `glossLink` turns one phrase of the gloss into a quiet link. */
+export type Question = { kind: 'q'; prompt: string; options: Option[]; gloss?: string; glossLink?: { text: string; href: string; label: string } };
 export type Verdict = { kind: 'r'; title: string; blurb: string; seal: Seal; when?: string };
 export type Node = Question | Verdict;
 
@@ -187,6 +188,7 @@ export const QUIZ: Record<string, Node> = {
     kind: 'q',
     prompt: 'A child asks you to explain the Trinity. You say it is like…',
     gloss: 'With apologies to St. Patrick.',
+    glossLink: { text: 'St. Patrick', href: 'https://youtu.be/KQLfgaUoQCw', label: 'St. Patrick’s Bad Analogies, a video by Lutheran Satire (opens in a new tab)' },
     options: [
       { label: '…a shamrock: three leaves, one plant', to: 'partialist', said: 'The Trinity is like a shamrock: three leaves, one plant' },
       { label: '…water: ice, liquid and steam', to: 'modalist', said: 'The Trinity is like water: ice, liquid and steam' },

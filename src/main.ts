@@ -314,7 +314,8 @@ function buildHits(focusFirst = document.activeElement?.parentElement === hitsEl
     els.push(el);
   });
   // reading order: options first, the way back last
-  els.sort((a, b) => Number(a.dataset.key === 'back') - Number(b.dataset.key === 'back'));
+  const rank = (e: HTMLElement) => (e.dataset.key === 'back' ? 2 : e.dataset.key === 'gloss-link' ? 1 : 0);
+  els.sort((a, b) => rank(a) - rank(b));
   hitsEl.append(...els);
   if (focusFirst) els[0]?.focus({ preventScroll: true });
 }
