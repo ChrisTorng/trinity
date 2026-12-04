@@ -3,9 +3,9 @@
 let ctx: AudioContext | null = null;
 let out: GainNode | null = null;
 let verb: ConvolverNode | null = null;
-let muted = false;
+let muted = true; // the book starts silent; the bell button turns sound on, and that choice is remembered
 try {
-  muted = localStorage.getItem('trinity-muted') === '1';
+  muted = localStorage.getItem('trinity-muted') !== '0';
 } catch {
   /* storage may be unavailable */
 }
