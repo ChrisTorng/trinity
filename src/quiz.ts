@@ -113,7 +113,7 @@ export const QUIZ: Record<string, Node> = {
       { label: 'No', to: 'became', orthodox: true, said: 'No, God has no other children' },
       { label: 'Yes: aeons, and a demiurge or two', to: 'gnostic', said: 'God has other children: aeons, and a demiurge or two' },
       { label: 'The peacemakers', to: 'smartass', said: 'God’s other children are the peacemakers' },
-      { label: 'Yes, we are all his spirit children', to: 'lds', said: 'We are all God’s spirit children' },
+      { label: 'We are all his children', to: 'lds', said: 'We are all God’s children' },
     ],
   },
   became: {
