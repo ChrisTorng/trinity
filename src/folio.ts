@@ -751,7 +751,7 @@ function option(
   };
 }
 
-function backMark(pen: Pen, m: Margins, F: number, hits: Hit[], hover: string | null, path: string[], label = 'Revertere') {
+function backMark(pen: Pen, m: Margins, F: number, hits: Hit[], hover: string | null, path: string[], label = 'Back') {
   const c = pen.ink;
   const y = pen.h - m.b * 0.5;
   const hov = hover === 'back';
