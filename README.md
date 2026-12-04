@@ -30,4 +30,4 @@ On a wide screen the book lies open: the right-hand page is the question, and th
 
 `public/original/` is the 2024 version, prebuilt and served at `/original/`: commit 804c098, made at a Christmas hackathon with Manifold's Manicode harness. To rebuild it, check out that commit and run `npx vite build --base=/original/`.
 
-Fonts: EB Garamond and Uncial Antiqua (SIL OFL, via Fontsource). The scribe's marginal notes are in BC Unciala (petit), served by Adobe Fonts from Rachel's web project (kit `jio5brg`, which only serves the listed domains); everywhere else they fall back to Junicode by Peter S. Baker (SIL OFL 1.1), trimmed to `src/assets/junicode-insular.woff2` and written with its Insular letterforms.
+Fonts: EB Garamond and Uncial Antiqua (SIL OFL, via Fontsource). The scribe's marginal notes are in BC Unciala (petit), served by Adobe Fonts from Rachel's web project (kit `jio5brg`, which only serves the listed domains); everywhere else they fall back to Uncial Antiqua.
