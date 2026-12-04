@@ -214,10 +214,11 @@ export const QUIZ: Record<string, Node> = {
   spirit: {
     kind: 'q',
     prompt: 'And the Holy Spirit proceeds from…',
+    gloss: 'One Latin word: filioque. A thousand years and counting.',
     options: [
-      { label: 'The Father alone, as the Greeks have always said', to: 'eastern', said: 'The Spirit proceeds from the Father' },
-      { label: 'The Father and the Son', to: 'mystery', orthodox: true, said: 'The Spirit proceeds from the Father and the Son' },
-      { label: 'The Father, through the Son. Compromise!', to: 'florence', said: 'The Spirit proceeds from the Father, through the Son' },
+      { label: '…the Father alone', to: 'eastern', said: 'The Spirit proceeds from the Father' },
+      { label: '…the Father and the Son', to: 'mystery', orthodox: true, said: 'The Spirit proceeds from the Father and the Son' },
+      { label: '…the Father, through the Son', to: 'florence', said: 'The Spirit proceeds from the Father, through the Son' },
     ],
   },
   mystery: {
