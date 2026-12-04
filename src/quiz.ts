@@ -179,9 +179,9 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'Who suffered on the cross?',
     options: [
       { label: 'God the Son', to: 'analogy', orthodox: true, said: 'God the Son suffered on the cross' },
-      { label: 'God the Father. Same God, isn’t it?', to: 'patripassian', said: 'God the Father suffered on the cross' },
+      { label: 'God the Father, actually', to: 'patripassian', said: 'God the Father suffered on the cross' },
       { label: 'Nobody. God cannot suffer.', to: 'docetist', said: 'Nobody suffered: God cannot suffer' },
-      { label: 'Simon of Cyrene. Lovely man.', to: 'basilidean', said: 'Simon of Cyrene suffered on the cross' },
+      { label: 'Simon of Cyrene', to: 'basilidean', said: 'Simon of Cyrene suffered on the cross' },
     ],
   },
   analogy: {
