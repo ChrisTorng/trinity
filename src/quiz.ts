@@ -56,10 +56,10 @@ export const QUIZ: Record<string, Node> = {
       'In the beginning was the Word, and the Word was with God, and the Word was God. To whom does “the Word” refer?',
     gloss: 'John 1:1',
     options: [
-      { label: 'God the Father', to: 'jewish', said: 'The Word is God the Father' },
-      { label: 'Jesus Christ', to: 'son', orthodox: true, said: 'The Word is Jesus Christ' },
-      { label: 'The Holy Spirit', to: 'essene', said: 'The Word is the Holy Spirit' },
-      { label: 'Melchizedek', to: 'melchizedek', said: 'The Word is Melchizedek' },
+      { label: 'God the Father, obviously', to: 'jewish', said: 'The Word is God the Father' },
+      { label: 'The Logos, consubstantial with the Father', to: 'son', orthodox: true, said: 'The Word is Jesus Christ' },
+      { label: 'The Holy Ghost, qua divine utterance', to: 'essene', said: 'The Word is the Holy Spirit' },
+      { label: 'Melchizedek. Trust me.', to: 'melchizedek', said: 'The Word is Melchizedek' },
     ],
   },
   melchizedek: {
@@ -67,25 +67,25 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'Wait. Who?',
     gloss: 'Priest-king of Salem, Genesis 14. Brought out bread and wine, then left the story.',
     options: [
-      { label: 'A manifestation of the Holy Spirit', to: 'hieracite', said: 'Melchizedek is a manifestation of the Holy Spirit' },
-      { label: 'Jesus Christ, in an earlier appearance', to: 'sethian', said: 'Melchizedek is Jesus Christ, in an earlier appearance' },
-      { label: 'A heavenly power greater than Christ', to: 'melchizedekian', said: 'Melchizedek is a heavenly power greater than Christ' },
+      { label: 'A theophany of the Holy Spirit', to: 'hieracite', said: 'Melchizedek is a manifestation of the Holy Spirit' },
+      { label: 'Jesus, doing a cameo', to: 'sethian', said: 'Melchizedek is Jesus Christ, in an earlier appearance' },
+      { label: 'A celestial power superior to Christ, per Hebrews 7', to: 'melchizedekian', said: 'Melchizedek is a heavenly power greater than Christ' },
     ],
   },
   son: {
     kind: 'q',
     prompt: 'Was Jesus Christ the Son of God?',
     options: [
-      { label: 'Yes', to: 'kids', orthodox: true, said: 'Yes, Jesus is the Son of God' },
-      { label: 'No', to: 'messiah', said: 'No, Jesus is not the Son of God' },
-      { label: 'He did not even exist', to: 'otherfaith', said: 'Jesus did not even exist' },
+      { label: 'Yes, it says so on the tin', to: 'kids', orthodox: true, said: 'Yes, Jesus is the Son of God' },
+      { label: 'No, God doesn’t do that sort of thing', to: 'messiah', said: 'No, Jesus is not the Son of God' },
+      { label: 'Didn’t even exist, mate', to: 'otherfaith', said: 'Jesus did not even exist' },
     ],
   },
   messiah: {
     kind: 'q',
     prompt: 'Was Jesus the Messiah?',
     options: [
-      { label: 'Yes', to: 'ebionite', said: 'Yes, Jesus was the Messiah' },
+      { label: 'Yes, the anointed of Israel, and no more than that', to: 'ebionite', said: 'Yes, Jesus was the Messiah' },
       { label: 'No, he was a very naughty boy', to: 'prophet', said: 'No, he was not the Messiah, he was a very naughty boy' },
     ],
   },
@@ -93,25 +93,25 @@ export const QUIZ: Record<string, Node> = {
     kind: 'q',
     prompt: 'Was Jesus a prophet?',
     options: [
-      { label: 'Yes', to: 'abrahamic', said: 'Yes, Jesus was a prophet' },
-      { label: 'No', to: 'existed', said: 'No, Jesus was not a prophet' },
+      { label: 'Yes, peace be upon him', to: 'abrahamic', said: 'Yes, Jesus was a prophet' },
+      { label: 'No, just a nice man with some good ideas', to: 'existed', said: 'Jesus was not a prophet, just a nice man with some good ideas' },
     ],
   },
   existed: {
     kind: 'q',
     prompt: 'Did Jesus exist historically?',
     options: [
-      { label: 'Yes', to: 'unitarian', said: 'Yes, Jesus existed historically' },
-      { label: 'Irrelevant', to: 'uu', said: 'Whether Jesus existed is irrelevant' },
-      { label: 'No', to: 'mythicist', said: 'No, Jesus never existed' },
+      { label: 'Yes, as a matter of historical fact', to: 'unitarian', said: 'Yes, Jesus existed historically' },
+      { label: 'Irrelevant, and frankly a bit rude to ask', to: 'uu', said: 'Whether Jesus existed is irrelevant' },
+      { label: 'No. Myth, all the way down.', to: 'mythicist', said: 'No, Jesus never existed' },
     ],
   },
   kids: {
     kind: 'q',
     prompt: 'Does God have any other kids?',
     options: [
-      { label: 'No', to: 'became', orthodox: true, said: 'No, God has no other children' },
-      { label: 'Yes: aeons, and a demiurge or two', to: 'gnostic', said: 'God has other children: aeons, and a demiurge or two' },
+      { label: 'No: only-begotten means only', to: 'became', orthodox: true, said: 'No, God has no other children: only-begotten means only' },
+      { label: 'Aeons, archons, and a demiurge or two', to: 'gnostic', said: 'God has other children: aeons, archons, and a demiurge or two' },
       { label: 'The peacemakers', to: 'smartass', said: 'God’s other children are the peacemakers' },
       { label: 'We are all his children', to: 'lds', said: 'We are all God’s children' },
     ],
@@ -120,10 +120,10 @@ export const QUIZ: Record<string, Node> = {
     kind: 'q',
     prompt: 'When did Jesus become the Son of God?',
     options: [
-      { label: 'Before time began, though there was when he was not', to: 'arian', said: 'He became the Son before time began, though there was when he was not' },
-      { label: 'He always has been', to: 'born', orthodox: true, said: 'He has always been the Son of God' },
-      { label: 'At his conception', to: 'socinian', said: 'He became the Son of God at his conception' },
-      { label: 'At his baptism', to: 'adoptionist', said: 'He became the Son of God at his baptism' },
+      { label: 'Before time began', to: 'arian', said: 'He became the Son before time began' },
+      { label: 'Ab aeterno, without beginning', to: 'born', orthodox: true, said: 'He has always been the Son of God, without beginning' },
+      { label: 'At his conception, like the rest of us', to: 'socinian', said: 'He became the Son of God at his conception' },
+      { label: 'At his baptism. The dove was the paperwork.', to: 'adoptionist', said: 'He became the Son of God at his baptism' },
     ],
   },
   born: {
@@ -133,16 +133,16 @@ export const QUIZ: Record<string, Node> = {
     options: [
       { label: 'Before all ages', to: 'incarnate', orthodox: true, said: 'His first birth was before all ages, of the Father' },
       { label: 'Around the year 0', to: 'confused', said: 'His first birth was around the year 0' },
-      { label: 'Somewhere between 6 and 4 BC', to: 'scholar', said: 'His first birth was somewhere between 6 and 4 BC' },
+      { label: 'Between 6 and 4 BC, if you trust Josephus', to: 'scholar', said: 'His first birth was somewhere between 6 and 4 BC' },
     ],
   },
   incarnate: {
     kind: 'q',
     prompt: 'By whom was Jesus made incarnate of the Virgin Mary?',
     options: [
-      { label: 'God the Father', to: 'hellenist', said: 'He was made incarnate by God the Father' },
-      { label: 'God the Son', to: 'heinlein', said: 'He was made incarnate by God the Son' },
-      { label: 'The Holy Spirit', to: 'theotokos', orthodox: true, said: 'He was made incarnate by the Holy Spirit' },
+      { label: 'The Father, naturally. Who else?', to: 'hellenist', said: 'He was made incarnate by God the Father' },
+      { label: 'Himself. Bootstraps.', to: 'heinlein', said: 'He made himself incarnate' },
+      { label: 'By the operation of the Holy Ghost', to: 'theotokos', orthodox: true, said: 'He was made incarnate by the Holy Spirit' },
     ],
   },
   theotokos: {
@@ -150,18 +150,18 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'Then is Mary the Mother of God?',
     gloss: 'Settled at Ephesus, AD 431, after a riot.',
     options: [
-      { label: 'Yes: Theotokos, the God-bearer', to: 'natures', orthodox: true, said: 'Yes, Mary is Theotokos, the God-bearer' },
-      { label: 'Mother of Christ. Not of God.', to: 'nestorian', said: 'Mary is the mother of Christ, not of God' },
+      { label: 'Yes: if Jesus is God, his mother is the Mother of God', to: 'natures', orthodox: true, said: 'Yes, Mary is the Mother of God, the Theotokos' },
+      { label: 'No: she bore his humanity, and God has no mother', to: 'nestorian', said: 'Mary bore his humanity, but is not the Mother of God' },
       { label: 'She was a pipe, and the Word ran through her like water', to: 'valentinian', said: 'Mary was a pipe, and the Word ran through her like water' },
     ],
   },
   natures: {
     kind: 'q',
     prompt: 'Did Jesus have a human mind?',
-    gloss: 'Chalcedon, AD 451: two natures, unconfused, unchanged, undivided, inseparable.',
+    gloss: 'Chalcedon, AD 451.',
     options: [
-      { label: 'Yes. Fully God and fully man.', to: 'wills', orthodox: true, said: 'Yes, he had a human mind: fully God and fully man' },
-      { label: 'No. The divine Word took the place of his mind.', to: 'apollinarian', said: 'No, the divine Word took the place of his mind' },
+      { label: 'Yes, like ours', to: 'wills', orthodox: true, said: 'Yes, he had a human mind like ours' },
+      { label: 'No: the Word of God was his mind', to: 'apollinarian', said: 'No, the Word of God was his mind' },
       { label: 'His humanity dissolved in the divine, like honey in the sea', to: 'eutychian' },
     ],
   },
@@ -170,18 +170,18 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'And how many wills had he?',
     gloss: 'Third Council of Constantinople, AD 680–81.',
     options: [
-      { label: 'Two, divine and human, the human freely following the divine', to: 'cross', orthodox: true, said: 'He had two wills, divine and human, the human freely following the divine' },
-      { label: 'One. A single divine will.', to: 'monothelite', said: 'He had one will, a single divine will' },
+      { label: 'Two. How else could he pray, “not my will, but thine”?', to: 'cross', orthodox: true, said: 'He had two wills, divine and human: “not my will, but thine”' },
+      { label: 'One: he never willed anything but what God willed', to: 'monothelite', said: 'He had one will: he never willed anything but what God willed' },
     ],
   },
   cross: {
     kind: 'q',
     prompt: 'Who suffered on the cross?',
     options: [
-      { label: 'God the Son, in his human nature', to: 'analogy', orthodox: true, said: 'God the Son suffered on the cross, in his human nature' },
-      { label: 'God the Father', to: 'patripassian', said: 'God the Father suffered on the cross' },
-      { label: 'Nobody. He only seemed to have a body.', to: 'docetist', said: 'Nobody suffered: he only seemed to have a body' },
-      { label: 'Simon of Cyrene, after a switch', to: 'basilidean', said: 'Simon of Cyrene suffered on the cross, after a switch' },
+      { label: 'God the Son', to: 'analogy', orthodox: true, said: 'God the Son suffered on the cross' },
+      { label: 'God the Father. Same God, isn’t it?', to: 'patripassian', said: 'God the Father suffered on the cross' },
+      { label: 'Nobody. The body was a hologram.', to: 'docetist', said: 'Nobody suffered: he only seemed to have a body' },
+      { label: 'Simon of Cyrene, substituted at the last minute, per Basilides', to: 'basilidean', said: 'Simon of Cyrene suffered on the cross, after a switch' },
     ],
   },
   analogy: {
@@ -202,8 +202,8 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'Is the Holy Spirit God?',
     gloss: 'First Council of Constantinople, AD 381.',
     options: [
-      { label: 'Yes: the Lord, the giver of life, worshipped with the Father and the Son', to: 'spirit', orthodox: true, said: 'Yes, the Holy Spirit is God: the Lord, the giver of life' },
-      { label: 'No. A creature: the chief of the ministering spirits.', to: 'pneumatomachian', said: 'No, the Spirit is a creature: the chief of the ministering spirits' },
+      { label: 'Yes. Stop leaving him off the guest list.', to: 'spirit', orthodox: true, said: 'Yes, the Holy Spirit is God' },
+      { label: 'No: the highest of the ministering spirits', to: 'pneumatomachian', said: 'No, the Spirit is the highest of the ministering spirits' },
     ],
   },
   spirit: {
@@ -211,9 +211,9 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'And the Holy Spirit proceeds from…',
     gloss: 'One Latin word: filioque. A thousand years and counting.',
     options: [
-      { label: '…the Father', to: 'eastern', said: 'The Spirit proceeds from the Father' },
-      { label: '…the Father and the Son', to: 'mystery', orthodox: true, said: 'The Spirit proceeds from the Father and the Son' },
-      { label: '…the Father, through the Son', to: 'florence', said: 'The Spirit proceeds from the Father, through the Son' },
+      { label: 'The Father alone, as the Greeks have always said', to: 'eastern', said: 'The Spirit proceeds from the Father' },
+      { label: 'The Father and the Son (filioque)', to: 'mystery', orthodox: true, said: 'The Spirit proceeds from the Father and the Son' },
+      { label: 'The Father, through the Son. Compromise!', to: 'florence', said: 'The Spirit proceeds from the Father, through the Son' },
     ],
   },
   mystery: {
@@ -231,8 +231,8 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'Can you, by your own free will and without the help of grace, choose the good and keep the commandments?',
     gloss: 'An appendix. Not strictly Trinitarian, but while we have you here.',
     options: [
-      { label: 'No. Without grace, nothing.', to: 'ministers', orthodox: true, said: 'No, I cannot choose the good without grace' },
-      { label: 'Yes. What I ought to do, I can do.', to: 'pelagian', said: 'Yes, what I ought to do, I can do without grace' },
+      { label: 'Absolutely not. Have you met me?', to: 'ministers', orthodox: true, said: 'No, I cannot choose the good without grace' },
+      { label: 'Yes: ought implies can', to: 'pelagian', said: 'Yes, what I ought to do, I can do without grace' },
     ],
   },
   ministers: {
@@ -249,7 +249,7 @@ export const QUIZ: Record<string, Node> = {
     gloss: 'Second Council of Nicaea, AD 787.',
     options: [
       { label: 'Yes. The honour passes to the one depicted.', to: 'faith', orthodox: true, said: 'Yes, one may venerate a picture of Christ: the honour passes to the one depicted' },
-      { label: 'No. Smash them.', to: 'iconoclast', said: 'No, one may not paint Christ. Smash them.' },
+      { label: 'No: thou shalt not make unto thee any graven image', to: 'iconoclast', said: 'No: thou shalt not make unto thee any graven image' },
     ],
   },
 
