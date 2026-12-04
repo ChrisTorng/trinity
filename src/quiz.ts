@@ -209,7 +209,6 @@ export const QUIZ: Record<string, Node> = {
   spirit: {
     kind: 'q',
     prompt: 'And the Holy Spirit proceeds from…',
-    gloss: 'One Latin word: filioque. A thousand years and counting.',
     options: [
       { label: 'The Father alone, as the Greeks have always said', to: 'eastern', said: 'The Spirit proceeds from the Father' },
       { label: 'The Father and the Son (filioque)', to: 'mystery', orthodox: true, said: 'The Spirit proceeds from the Father and the Son' },
@@ -342,7 +341,7 @@ export const QUIZ: Record<string, Node> = {
     title: 'Ebionite',
     when: 'First to fourth centuries AD',
     blurb:
-      'The Ebionites were early Jewish Christians who kept the Law of Moses. They held Jesus to be the Messiah, but a man, chosen for his righteousness, not God.',
+      'The Ebionites were early Jewish Christians who kept the Law of Moses. They held Jesus to be the Messiah, but a man, chosen for his righteousness, not God. Only the true Messiah denies his divinity.',
   },
   unitarian: {
     kind: 'r',
@@ -487,7 +486,7 @@ export const QUIZ: Record<string, Node> = {
     title: 'Basilidean',
     when: 'Alexandria, c. AD 130',
     blurb:
-      'According to Irenaeus, the followers of Basilides taught that Simon of Cyrene was crucified in Jesus’ place, while Jesus stood by and laughed. The most elaborate alibi in the history of religion.',
+      'According to Irenaeus, the followers of Basilides taught that Simon of Cyrene was crucified in Jesus’ place, while Jesus stood by and laughed. The most elaborate alibi in the history of religion. Also, broadly, the plot of Life of Brian.',
   },
   partialist: {
     kind: 'r',
@@ -529,7 +528,7 @@ export const QUIZ: Record<string, Node> = {
     title: 'Eastern Orthodox',
     when: 'Constantinople, 1054',
     blurb:
-      'Not a heretic at all, at least not in your own Church’s eyes. The original Creed says the Spirit proceeds “from the Father”. The West added filioque, “and the Son”, and Rome and Constantinople have been divided over it since 1054.',
+      'Not a heretic at all, at least not in your own Church’s eyes. The original Creed says the Spirit proceeds “from the Father”. The West added filioque, “and the Son”, and Rome and Constantinople have been divided over it since 1054. Follow the gourd.',
   },
   florence: {
     kind: 'r',

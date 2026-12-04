@@ -26,10 +26,11 @@ export const NOTES: Record<string, string> = {
   grace: 'Finished? No. The abbot hath found more.',
   ministers: 'The scribe is a sinner. The book is sound regardless.',
   icons: 'I drew the snail. Venerate it not.',
-  // verdicts, by seal
+  // verdicts: by name where there is one, otherwise by seal
+  basilidean: 'Crucifixion? Line on the left, one cross each.',
   anathema: 'Take it up with the council. I am only the scribe.',
   extra: 'The door is not locked. I looked.',
-  schism: 'I am not getting involved.',
+  schism: 'Splitters!',
   jest: 'Very droll. That was a whole sheet of calfskin.',
   unum: 'A noble try. It held for a few months.',
   nihil: 'Here endeth the book. Now give the scribe a drink.',

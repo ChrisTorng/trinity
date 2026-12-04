@@ -1481,7 +1481,7 @@ function versoPage(pen: Pen, spec: Spec, rnd: () => number, seedN: number) {
     return { n: roman(i + 1), label: o.said ?? o.label, off: !o.orthodox };
   });
   const top = m.t + F * 2.6;
-  const noteKey = node.kind === 'q' ? id : node.seal;
+  const noteKey = node.kind === 'q' || NOTES[id] ? id : node.seal;
   if (!steps.length) {
     pen.font(F * 0.95, BODY, 'italic');
     c.textAlign = 'center';
