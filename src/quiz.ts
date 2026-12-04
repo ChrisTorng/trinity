@@ -418,7 +418,7 @@ export const QUIZ: Record<string, Node> = {
     seal: 'jest',
     title: 'Heinleinist',
     blurb:
-      '“I know where I came from, but where did all you zombies come from?” So asks the narrator of Robert Heinlein’s “—All You Zombies—”, who is his own father. And mother. A wonderful story. Not a creed.',
+      '“I know where I came from, but where did all you zombies come from?” So asks the narrator of Robert Heinlein’s “—All You Zombies—”, who is his own father. And mother.',
   },
 
   // ─── the Christological councils ─────────────────────────────────────────
