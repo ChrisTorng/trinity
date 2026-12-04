@@ -159,19 +159,21 @@ function recompose(s: Shown) {
   s.leaf = upload(s.art, s.leaf);
 }
 
-const lastId = (s: Spec) => (s.view === 'cover' ? null : s.path[s.path.length - 1]);
+const lastId = (s: Spec) => ('path' in s ? s.path[s.path.length - 1] : null);
 
 // ── routing ────────────────────────────────────────────────────────────────
 
 function hashFor(spec: Spec) {
   // plain #names only (claude.ai passes nothing else through): #creed-word-son, #arbor-creed-...
   if (spec.view === 'cover') return '#liber';
+  if (spec.view === 'colophon') return '#colophon';
   return '#' + (spec.view === 'tree' ? 'arbor-' : '') + spec.path.join('-');
 }
 
 function parseHash(): Spec {
   const raw = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   if (!raw || raw === 'liber') return { view: 'cover' };
+  if (raw === 'colophon') return { view: 'colophon' };
   let parts = raw.split(/[-/]/).filter(Boolean);
   const tree = parts[0] === 'arbor';
   if (tree) parts = parts.slice(1);
@@ -222,6 +224,7 @@ function backSpec(): Spec | null {
   const s = shown.spec;
   if (s.view === 'tree') return { view: 'node', path: s.path };
   if (s.view === 'node') return s.path.length > 1 ? { view: 'node', path: s.path.slice(0, -1) } : { view: 'cover' };
+  if (s.view === 'colophon') return { view: 'cover' };
   return null;
 }
 
@@ -345,6 +348,8 @@ function act(h: Hit) {
       return go({ view: 'tree', path: h.path! }, 1);
     case 'again':
       return go({ view: 'cover' }, 1);
+    case 'colophon':
+      return go({ view: 'colophon' }, 1);
     case 'back':
       return back();
     case 'share':

@@ -34,4 +34,5 @@ export const NOTES: Record<string, string> = {
   unum: 'A noble try. It held for a few months.',
   nihil: 'Here endeth the book. Now give the scribe a drink.',
   flyleaf: 'This book belongeth to whoever can answer it.',
+  colophon: 'Three fingers hold the pen. The whole body laboureth.',
 };

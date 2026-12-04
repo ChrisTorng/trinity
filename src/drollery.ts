@@ -11,7 +11,7 @@ export type Creature =
 const POOL: Creature[] = ['joust', 'snail', 'cat', 'bird', 'fish', 'joust', 'cat'];
 const FOR: Record<string, Creature> = {
   kids: 'paws', icons: 'snail', word: 'fish', son: 'manicule', became: 'jug', wills: 'candle', spirit: 'candle',
-  divine: 'sun', mystery: 'bread', eastern: 'gourd', anathema: 'bishop', extra: 'door', nihil: 'cup',
+  divine: 'sun', mystery: 'bread', eastern: 'gourd', anathema: 'bishop', extra: 'door', nihil: 'cup', colophon: 'manicule',
 };
 /** The drawing for a page: its own if it has one, then its note's, then one of the stock company. */
 export function creatureFor(id: string, noteKey: string, seed: number): Creature {

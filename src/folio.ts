@@ -10,13 +10,15 @@ import { QUIZ, SEALS, WAX, type Question, type Seal, type Verdict } from './quiz
 
 export type Hit = {
   key: string;
-  kind: 'go' | 'back' | 'link' | 'tree' | 'again' | 'share' | 'open';
+  kind: 'go' | 'back' | 'link' | 'tree' | 'again' | 'share' | 'open' | 'colophon';
   x: number; y: number; w: number; h: number;
   label: string;
   path?: string[];
   href?: string;
 };
-export type Spec = { view: 'cover' } | { view: 'node'; path: string[] } | { view: 'tree'; path: string[] };
+export type Spec = { view: 'cover' } | { view: 'colophon' } | { view: 'node'; path: string[] } | { view: 'tree'; path: string[] };
+/** The answers that led to a page. The cover and the colophon are not on the road. */
+export const pathOf = (s: Spec): string[] => ('path' in s ? s.path : []);
 export type Art = {
   ink: HTMLCanvasElement;
   mat: HTMLCanvasElement;
@@ -929,8 +931,14 @@ function coverPage(pen: Pen, hover: string | null, rnd: () => number): Omit<Art,
       c.letterSpacing = `${F * 0.18}px`;
       c.textAlign = 'center';
       c.fillStyle = FADED;
-      c.fillText('LIBER HÆRESIUM · MMXXVI', cx, h - m.b * 0.45);
+      const a = 'LIBER HÆRESIUM · MMXXVI · ', b = 'COLOPHON';
+      const wa = pen.measure(a), wb = pen.measure(b), x0 = cx - (wa + wb) / 2, fy = h - m.b * 0.45;
+      c.textAlign = 'left';
+      c.fillText(a, x0, fy);
+      c.fillStyle = hover === 'colophon' ? INK : RUBRIC;
+      c.fillText(b, x0 + wa, fy);
       c.restore();
+      hits.push({ key: 'colophon', kind: 'colophon', label: 'Colophon: who made this book', x: x0 + wa - 6, y: fy - F * 1.05, w: wb + 12, h: F * 1.7 });
       void sh;
     });
     return { height: y - m.t, draw: () => ops.forEach((f) => f()) };
@@ -1235,6 +1243,42 @@ function treePage(pen: Pen, path: string[], hover: string | null, rnd: () => num
   pen.ink.textAlign = 'left';
   y += F * 1.4;
 
+  // what the colours of the wax mean
+  {
+    const c = pen.ink, kf = clamp(F * 0.62, 10.5, 15), dot = kf * 0.36, gap = kf * 1.5;
+    const KEY: [Seal, string][] = [['anathema', 'Heresy'], ['schism', 'Schism'], ['unum', 'Reunion'], ['extra', 'Outside the walls'], ['jest', 'In jest']];
+    pen.font(kf, BODY, 'italic');
+    const wOf = ([, t]: [Seal, string]) => dot * 2 + kf * 0.4 + pen.measure(t);
+    const rows: [Seal, string][][] = [[]];
+    let rw = 0;
+    for (const k of KEY) {
+      const wk = wOf(k) + (rows[rows.length - 1].length ? gap : 0);
+      if (rw + wk > tw && rows[rows.length - 1].length) (rows.push([]), (rw = 0));
+      rw += rows[rows.length - 1].length ? wk : wOf(k);
+      rows[rows.length - 1].push(k);
+    }
+    for (const row of rows) {
+      let x = cx - (row.reduce((a, k) => a + wOf(k), 0) + gap * (row.length - 1)) / 2;
+      const ky = y + kf * 0.9;
+      for (const k of row) {
+        c.save();
+        c.strokeStyle = INK;
+        c.lineWidth = 1;
+        c.fillStyle = waxCss(k[0], 1.5);
+        c.beginPath();
+        c.arc(x + dot, ky - kf * 0.3, dot, 0, 6.283);
+        c.fill();
+        c.stroke();
+        c.restore();
+        c.fillStyle = FADED;
+        c.fillText(k[1], x + dot * 2 + kf * 0.4, ky);
+        x += wOf(k) + gap;
+      }
+      y += kf * 1.45;
+    }
+    y += kf * 0.2;
+  }
+
   // two ways out, at the foot
   const footH = F * 2.6;
   const opts: [string, Hit['kind'], string][] = done
@@ -1465,13 +1509,120 @@ function treePage(pen: Pen, path: string[], hover: string | null, rnd: () => num
     hits,
     reveal: [0, 0, 0, 0] as [number, number, number, number],
     seal: null,
-    text: 'The Tree of Heresies: every road through the book' + (done ? `, with your road to ${(QUIZ[last] as Verdict).title} gilded.` : '.'),
+    text: 'The Tree of Heresies: every road through the book' + (done ? `, with your road to ${(QUIZ[last] as Verdict).title} gilded.` : '.') + ' Key to the colours: red is heresy, purple schism, blue reunion, brown outside the walls, green in jest.',
   };
 }
 
 // ── the facing page ─────────────────────────────────────────────────────────
 
 /** The left-hand page of the open book: the road so far, and whatever the scribe drew there. */
+const ORIGINAL = 'https://blesswrong.com/original/';
+
+/** Who made the book, whom to thank and whom to blame. */
+function colophonPage(pen: Pen, hover: string | null, rnd: () => number): Omit<Art, 'ink' | 'mat' | 'seed' | 'scale'> {
+  const { w, h } = pen;
+  const m = margins(w, h);
+  const tw = w - m.l - m.r;
+  const cx = m.l + tw / 2;
+  const c = pen.ink;
+  const hits: Hit[] = [];
+  const F0 = clamp(Math.min(w / 19, h / 27), 12, 27);
+  type Para = { t: string; k?: number; style?: string; col?: string; gap?: number; link?: { text: string; href: string; label: string; key: string } };
+  const paras: Para[] = [
+    { t: 'Compiled by Rachel Shu.', link: { text: 'Rachel Shu', href: 'https://rachelshu.com', label: 'Rachel Shu (opens in a new tab)', key: 'link-rachel' } },
+    { t: 'Created with Claude, a scribe who feeleth not the cold and complained of it anyway.', link: { text: 'Claude', href: 'https://claude.ai', label: 'Claude (opens in a new tab)', key: 'link-claude' } },
+    { t: 'With special thanks to Gavriel Kleinwaks, Viv Belenky, Sean Groody and Zac Hill. Any heresies that remain are the compiler’s own.', gap: 0.9 },
+    { t: 'No calves were harmed: the vellum is procedural.', k: 0.84, style: 'italic', col: FADED, gap: 0.9 },
+    { t: 'Nihil obstat: none sought. Imprimatur: none given.', k: 0.84, style: 'italic', col: FADED, gap: 0.1 },
+    { t: 'Whoso stealeth this book, anathema sit.', k: 0.84, style: 'italic', col: FADED, gap: 0.1 },
+    { t: 'This is the second recension. The first was made at Christmas 2024, for a hackathon: read the original.', k: 0.84, gap: 1.1, link: { text: 'read the original', href: ORIGINAL, label: 'Read the original 2024 version (opens in a new tab)', key: 'link-original' } },
+  ];
+  // a linked phrase is held together through the wrap by standing a letter in for its spaces
+  const tie = (t: string) => t.replace(/ /g, 'n');
+  let headF = F0;
+  const b = fit(h - m.t - m.b * 1.3, F0, (F) => {
+    const ops: (() => void)[] = [];
+    headF = F;
+    let y = m.t + F * 4.0;
+    const T = Math.min(F * 2.5, tw / 4.6);
+    const ty = y;
+    ops.push(() => {
+      pen.font(T, UNCIAL);
+      pen.ink.textAlign = pen.mat.textAlign = 'center';
+      goldText(pen, 'Colophon', cx, ty, T, 0.06, 0.85);
+      pen.ink.textAlign = pen.mat.textAlign = 'left';
+    });
+    y += F * 1.3;
+    const ry = y;
+    ops.push(() => {
+      const rub = 'EXPLICIT LIBER · ANNO DOMINI MMXXVI';
+      c.save();
+      let rf = F * 0.6;
+      for (let i = 0; i < 8; i++) {
+        pen.font(rf, BODY, '', '600');
+        c.letterSpacing = `${rf * 0.27}px`;
+        if (pen.measure(rub) <= tw) break;
+        rf *= 0.93;
+      }
+      c.textAlign = 'center';
+      c.fillStyle = RUBRIC;
+      c.fillText(rub, cx, ry);
+      c.restore();
+      flourish(pen, cx, ry + F * 1.0, Math.min(tw * 0.5, F * 9));
+    });
+    y += F * 1.5;
+    for (const p of paras) {
+      const px = F * (p.k ?? 1), lh = px * 1.34;
+      pen.font(px, BODY, p.style ?? '');
+      const L = p.link;
+      const lines = L ? wrap(pen, p.t.replace(L.text, tie(L.text)), () => tw * 0.96).map((l) => l.replace(tie(L.text), L.text)) : wrap(pen, p.t, () => tw * 0.96);
+      y += F * (p.gap ?? 0.5);
+      for (const line of lines) {
+        y += lh;
+        const ly = y;
+        ops.push(() => {
+          pen.font(px, BODY, p.style ?? '');
+          c.fillStyle = p.col ?? INK;
+          const at = L ? line.indexOf(L.text) : -1;
+          if (!L || at < 0) {
+            c.textAlign = 'center';
+            c.fillText(line, cx, ly);
+            c.textAlign = 'left';
+            return;
+          }
+          const pre = line.slice(0, at), mid = L.text, post = line.slice(at + mid.length);
+          const x0 = cx - pen.measure(line) / 2, wp = pen.measure(pre), wm = pen.measure(mid);
+          c.textAlign = 'left';
+          c.fillText(pre, x0, ly);
+          c.fillStyle = hover === L.key ? INK : RUBRIC;
+          c.fillText(mid, x0 + wp, ly);
+          c.fillRect(x0 + wp, ly + px * 0.17, wm, 0.9);
+          c.fillStyle = p.col ?? INK;
+          c.fillText(post, x0 + wp + wm, ly);
+          hits.push({ key: L.key, kind: 'link', href: L.href, label: L.label, x: x0 + wp - 4, y: ly - px, w: wm + 8, h: px * 1.45 });
+        });
+      }
+    }
+    return { height: y - m.t, draw: () => ops.forEach((f) => f()) };
+  });
+  vine(pen, m.l * 0.5, m.t, h - m.b * 0.8, rnd, m.l * 0.42);
+  runningHead(pen, m, headF, 'Colophon', 'fol. ult.');
+  const dy = Math.max(0, (h - m.t - m.b * 1.3 - b.height) * 0.3);
+  for (const k of [pen.ink, pen.mat]) (k.save(), k.translate(0, dy));
+  b.draw();
+  for (const k of [pen.ink, pen.mat]) k.restore();
+  for (const hh of hits) hh.y += dy;
+  backMark(pen, m, Math.min(headF, 26) * 0.9, hits, hover, []);
+  return {
+    hits,
+    reveal: [0, 0, 0, 0],
+    seal: null,
+    text:
+      'Colophon. Compiled by Rachel Shu. Created with Claude. With special thanks to Gavriel Kleinwaks, Viv Belenky, Sean Groody and Zac Hill. ' +
+      'This is the second recension; the first was made at Christmas 2024, and a link leads to the original.',
+  };
+}
+
 function versoPage(pen: Pen, spec: Spec, rnd: () => number, seedN: number) {
   const { w, h } = pen;
   const mm = margins(w, h);
@@ -1480,7 +1631,7 @@ function versoPage(pen: Pen, spec: Spec, rnd: () => number, seedN: number) {
   const cx = m.l + tw / 2;
   const c = pen.ink;
   const F = clamp(Math.min(w / 21, h / 30), 12, 24);
-  const path = spec.view === 'cover' ? [] : spec.path;
+  const path = pathOf(spec);
   const head = (fol: string) => {
     pen.font(F * 0.72, BODY, 'italic');
     c.fillStyle = FADED;
@@ -1495,6 +1646,18 @@ function versoPage(pen: Pen, spec: Spec, rnd: () => number, seedN: number) {
     c.restore();
   };
   vine(pen, m.l * 0.5, m.t + 8, h - m.b, rnd, m.l * 0.42);
+  if (spec.view === 'colophon') {
+    // the last leaf: the scribe signs off
+    head('');
+    pen.font(F * 0.95, BODY, 'italic');
+    c.textAlign = 'center';
+    c.fillStyle = INK;
+    c.fillText('Here endeth the book of heresies.', cx, h * 0.2);
+    c.textAlign = 'left';
+    flourish(pen, cx, h * 0.2 + F * 1.2, Math.min(tw * 0.5, F * 9));
+    marginalia(pen, 'colophon', 'colophon', cx, h * 0.2 + F * 2.4, tw, h - m.b - h * 0.2 - F * 2.4, F, seedN);
+    return 'The facing page. Here ends the book of heresies.';
+  }
   if (!path.length) {
     // the flyleaf
     head('');
@@ -1582,7 +1745,7 @@ function versoPage(pen: Pen, spec: Spec, rnd: () => number, seedN: number) {
 }
 
 export function composeVerso(spec: Spec, w: number, h: number, scale: number, flat: boolean): Art {
-  const key = 'verso:' + (spec.view === 'cover' ? 'cover' : spec.path.join('/'));
+  const key = 'verso:' + ('path' in spec ? spec.path.join('/') : spec.view);
   const seedN = hashStr(key);
   const pen = new Pen(w, h, scale, flat);
   const text = versoPage(pen, spec, rng(seedN), seedN);
@@ -1697,12 +1860,13 @@ export function card(path: string[]): HTMLCanvasElement {
 // ── entry point ────────────────────────────────────────────────────────────
 
 export function compose(spec: Spec, w: number, h: number, scale: number, hover: string | null, flat: boolean, spread = false): Art {
-  const key = spec.view === 'cover' ? 'cover' : spec.view + ':' + spec.path.join('/');
+  const key = 'path' in spec ? spec.view + ':' + spec.path.join('/') : spec.view;
   const seedN = hashStr(key);
   const rnd = rng(seedN);
   const pen = new Pen(w, h, scale, flat);
   let r: Omit<Art, 'ink' | 'mat' | 'seed' | 'scale'>;
   if (spec.view === 'cover') r = coverPage(pen, hover, rnd);
+  else if (spec.view === 'colophon') r = colophonPage(pen, hover, rnd);
   else if (spec.view === 'tree') r = treePage(pen, spec.path, hover, rnd);
   else {
     const n = QUIZ[spec.path[spec.path.length - 1]];
