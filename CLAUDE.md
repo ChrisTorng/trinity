@@ -16,7 +16,7 @@ npm run typecheck
 
 ## How it's made
 
-- `src/quiz.ts`: the whole book as data. Questions (`kind: 'q'`) point to other questions or to verdicts (`kind: 'r'`). Mark exactly one answer per question `orthodox: true`; that path is the trunk of the tree and the score.
+- `src/quiz.ts`: the whole book as data. Questions (`kind: 'q'`) point to other questions or to verdicts (`kind: 'r'`). Mark exactly one answer per question `orthodox: true`; that path is the trunk of the tree and the score. Give that answer a `settled` story (how it came to be the right answer); the next page tells it under RIGHTLY ANSWERED. A verdict with `cont` lets the reader read on.
 - `src/graph.ts`: graph checks, shortest paths for deep links, scoring, Roman numerals.
 - `src/folio.ts`: composes each page on Canvas2D into two layers. `ink` is what the scribe wrote. `mat` carries gold leaf (green channel) and how high it stands off the skin (red channel). Also the Scutum Fidei, the tree layout and the wax seals.
 - `src/gl.ts`, `src/shaders.ts`: raw WebGL2, no libraries. Procedural vellum, iron-gall ink, burnished and cracked gold that catches the candle, the cylinder page curl with ink showing through the verso, and the seal drop.

@@ -21,7 +21,8 @@ export type Seal =
   | 'nihil'; // nothing stands in the way
 
 /** `said` is the answer as a full sentence, for the facing page's record of the road. */
-export type Option = { label: string; to: string; orthodox?: boolean; said?: string };
+/** `settled` is the story of how the right answer came to be the right answer; the next page tells it. */
+export type Option = { label: string; to: string; orthodox?: boolean; said?: string; settled?: string };
 /** `glossLink` turns one phrase of the gloss into a quiet link. */
 export type Question = { kind: 'q'; prompt: string; options: Option[]; gloss?: string; glossLink?: { text: string; href: string; label: string } };
 /** `cont` lets a reader carry on past this verdict; `alt` swaps the blurb when the road passed through `after`. */
@@ -51,7 +52,9 @@ export const QUIZ: Record<string, Node> = {
       'By reading further, you hereby consent to be treated as if you believe in (at least) one God, the Father Almighty, maker of heaven and earth, of all things visible and invisible.',
     gloss: 'The first article of the Creed of Nicaea, AD 325.',
     options: [
-      { label: 'I accept, and turn the page', to: 'word', orthodox: true, said: 'I believe in one God, the Father Almighty' },
+      { label: 'I accept, and turn the page', to: 'word', orthodox: true, said: 'I believe in one God, the Father Almighty',
+        settled:
+          'The first line is older than Nicaea. It was aimed at Marcion and the Gnostics, who gave the making of the world to some lesser god. One God, and he made all of it.' },
       { label: 'No. God is dead.', to: 'atheist', said: 'God is dead' },
     ],
   },
@@ -62,7 +65,9 @@ export const QUIZ: Record<string, Node> = {
     gloss: 'John 1:1',
     options: [
       { label: 'God the Father', to: 'jewish', said: 'The Word is God the Father' },
-      { label: 'Jesus Christ', to: 'son', orthodox: true, said: 'The Word is Jesus Christ' },
+      { label: 'Jesus Christ', to: 'son', orthodox: true, said: 'The Word is Jesus Christ',
+        settled:
+          'John borrowed logos from the philosophers, for whom it was the reason that orders the world, and said it became flesh. Justin Martyr spent his life explaining this to philosophers. Rome beheaded him around 165.' },
       { label: 'The Holy Spirit', to: 'essene', said: 'The Word is the Holy Spirit' },
       { label: 'Melchizedek', to: 'melchizedek', said: 'The Word is Melchizedek' },
     ],
@@ -81,7 +86,9 @@ export const QUIZ: Record<string, Node> = {
     kind: 'q',
     prompt: 'Was Jesus Christ the Son of God?',
     options: [
-      { label: 'Yes', to: 'kids', orthodox: true, said: 'Yes, Jesus is the Son of God' },
+      { label: 'Yes', to: 'kids', orthodox: true, said: 'Yes, Jesus is the Son of God',
+        settled:
+          'Peter said it first, at Caesarea Philippi: “Thou art the Christ, the Son of the living God.” He was told at once that he had not worked it out for himself.' },
       { label: 'No', to: 'messiah', said: 'No, Jesus is not the Son of God' },
       { label: 'Didn\'t even exist', to: 'otherfaith', said: 'Jesus did not even exist' },
     ],
@@ -115,10 +122,12 @@ export const QUIZ: Record<string, Node> = {
     kind: 'q',
     prompt: 'Does God have any other kids?',
     options: [
-      { label: 'No: only-begotten means only', to: 'became', orthodox: true, said: 'No, God has no other children: only-begotten means only' },
       { label: 'Yes, Jesus has a Chinese brother', to: 'taiping', said: 'Yes, Jesus has a Chinese brother' },
       { label: 'The peacemakers (was it cheesemakers?)', to: 'smartass', said: 'God’s other children are the peacemakers (or was it the cheesemakers?)' },
       { label: 'We are all his children', to: 'lds', said: 'We are all God’s children' },
+      { label: 'Yes, by adoption', to: 'became', orthodox: true, said: 'Yes, God has other children, by adoption',
+        settled:
+          'Paul’s distinction, in Romans 8 and Galatians 4: Christ is Son by nature, and the rest of us by adoption. The Creed’s word for the difference is “only-begotten”.' },
     ],
   },
   became: {
@@ -126,7 +135,9 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'When did Jesus become the Son of God?',
     options: [
       { label: 'Before time began', to: 'arian', said: 'He became the Son before time began' },
-      { label: 'Always was', to: 'born', orthodox: true, said: 'He has always been the Son of God, without beginning' },
+      { label: 'Always was', to: 'born', orthodox: true, said: 'He has always been the Son of God, without beginning',
+        settled:
+          'Arius’s slogan was “there was when he was not”, and Nicaea anathematised it in 325. Athanasius of Alexandria defended the council’s answer for the rest of his life, and was exiled five times for it.' },
       { label: 'At his conception', to: 'socinian', said: 'He became the Son of God at his conception' },
       { label: 'At his baptism', to: 'adoptionist', said: 'He became the Son of God at his baptism' },
     ],
@@ -136,7 +147,9 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'The Son’s nativity is twofold: once of the Father, and once of the Virgin Mary. When was the first?',
     gloss: 'Duplex nativitas, the theologians call it.',
     options: [
-      { label: 'Before all ages', to: 'incarnate', orthodox: true, said: 'His first birth was before all ages, of the Father' },
+      { label: 'Before all ages', to: 'incarnate', orthodox: true, said: 'His first birth was before all ages, of the Father',
+        settled:
+          'Origen, a century before Nicaea, called it eternal generation: there was never a moment when the Father was without his Son. The Creed’s version is “begotten, not made”.' },
       { label: 'The year 0', to: 'confused', said: 'His first birth was in the year 0' },
       { label: 'Between 6 and 4 BC', to: 'scholar', said: 'His first birth was somewhere between 6 and 4 BC' },
     ],
@@ -147,7 +160,9 @@ export const QUIZ: Record<string, Node> = {
     options: [
       { label: 'God the Father', to: 'hellenist', said: 'He was made incarnate by God the Father' },
       { label: 'God the Son', to: 'heinlein', said: 'He made himself incarnate' },
-      { label: 'The Holy Spirit', to: 'theotokos', orthodox: true, said: 'He was made incarnate by the Holy Spirit' },
+      { label: 'The Holy Spirit', to: 'theotokos', orthodox: true, said: 'He was made incarnate by the Holy Spirit',
+        settled:
+          'Gabriel’s answer to Mary, in Luke 1:35. The Creed of 325 said only that he “was incarnate”. The council of 381 added by whom, and of whom.' },
     ],
   },
   theotokos: {
@@ -155,18 +170,23 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'Then is Mary the Mother of God?',
     gloss: 'Settled at Ephesus, AD 431, after a riot.',
     options: [
-      { label: 'Yes: if Jesus is God, his mother is the Mother of God', to: 'natures', orthodox: true, said: 'Yes, Mary is the Mother of God, the Theotokos' },
+      { label: 'Yes: if Jesus is God, his mother is the Mother of God', to: 'natures', orthodox: true, said: 'Yes, Mary is the Mother of God, the Theotokos',
+        settled:
+          'Nestorius, bishop of Constantinople, would allow “Mother of Christ” and no more. Cyril of Alexandria opened the Council of Ephesus in 431 before Nestorius’s allies had arrived, and deposed him in a day. The city lit torches.' },
       { label: 'No: she bore his humanity, and God has no mother', to: 'nestorian', said: 'Mary bore his humanity, but is not the Mother of God' },
       { label: 'She was the channel; the Word passed through her', to: 'valentinian', said: 'Mary was a channel, and the Word passed through her' },
     ],
   },
   natures: {
     kind: 'q',
-    prompt: 'Did Jesus have a human mind?',
+    prompt: 'How is Christ both God and man?',
     gloss: 'Chalcedon, AD 451.',
     options: [
-      { label: 'Yes, like ours', to: 'wills', orthodox: true, said: 'Yes, he had a human mind like ours' },
-      { label: 'No: the Word of God was his mind', to: 'apollinarian', said: 'No, the Word of God was his mind' },
+      { label: 'Two natures in one person, without mixture or division', to: 'wills', orthodox: true, said: 'Christ is two natures in one person, without mixture or division',
+        settled:
+          'Chalcedon, 451. Pope Leo’s letter was read out, and the bishops shouted, “Peter has spoken through Leo.” Their definition has four negatives: without confusion, without change, without division, without separation.' },
+      { label: 'One nature of God the Word incarnate, per St. Cyril', to: 'miaphysite', said: 'Christ is one nature of God the Word incarnate, per St. Cyril' },
+      { label: 'A human body, with the Word of God for a mind', to: 'apollinarian', said: 'Christ is a human body with the Word of God for a mind' },
       { label: 'His humanity dissolved in the divine, like honey in the sea', to: 'eutychian' },
     ],
   },
@@ -175,7 +195,9 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'And how many wills had he?',
     gloss: 'Third Council of Constantinople, AD 680–81.',
     options: [
-      { label: 'Two. “Not my will, but thine.”', to: 'cross', orthodox: true, said: 'He had two wills: “not my will, but thine”' },
+      { label: 'Two. “Not my will, but thine.”', to: 'cross', orthodox: true, said: 'He had two wills: “not my will, but thine”',
+        settled:
+          'Maximus the Confessor argued it from Gethsemane: a Christ with no human will did not really pray there. The emperor had his tongue and right hand cut off. The council of 680 took his side, eighteen years after his death, and condemned a dead pope for good measure.' },
       { label: 'One. “I and the Father are one.”', to: 'monothelite', said: 'He had one will: “I and the Father are one”' },
     ],
   },
@@ -183,7 +205,9 @@ export const QUIZ: Record<string, Node> = {
     kind: 'q',
     prompt: 'Who suffered on the cross?',
     options: [
-      { label: 'God the Son', to: 'analogy', orthodox: true, said: 'God the Son suffered on the cross' },
+      { label: 'God the Son', to: 'analogy', orthodox: true, said: 'God the Son suffered on the cross',
+        settled:
+          '“One of the Trinity suffered in the flesh.” Scythian monks pressed the formula on Rome in 519, and the Second Council of Constantinople adopted it in 553. He suffered in his humanity, and the one who suffered was God.' },
       { label: 'God the Father, actually', to: 'patripassian', said: 'God the Father suffered on the cross' },
       { label: 'Nobody. God cannot suffer.', to: 'docetist', said: 'Nobody suffered: God cannot suffer' },
       { label: 'They accidentally crucified someone else', to: 'basilidean', said: 'They accidentally crucified someone else' },
@@ -199,7 +223,9 @@ export const QUIZ: Record<string, Node> = {
       { label: '…water: ice, liquid and steam', to: 'modalist', said: 'The Trinity is like water: ice, liquid and steam' },
       { label: '…the sun, its light, and its heat', to: 'arian', said: 'The Trinity is like the sun, its light, and its heat' },
       { label: '…three friends on one committee', to: 'tritheist', said: 'The Trinity is like three friends on one committee' },
-      { label: '…nothing. Please do not make me do this.', to: 'divine', orthodox: true, said: 'The Trinity is like nothing. Please do not make me do this.' },
+      { label: '…a brick: fire, water and clay', to: 'divine', orthodox: true, said: 'The Trinity is like a brick: fire, water and clay',
+        settled:
+          'St. Spyridon, a shepherd bishop from Cyprus, is said to have squeezed a brick before the council of Nicaea. Fire rose from it, water ran down, and clay stayed in his hand. No other analogy has come with a miracle.' },
     ],
   },
   divine: {
@@ -207,7 +233,9 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'Is the Holy Spirit God?',
     gloss: 'First Council of Constantinople, AD 381.',
     options: [
-      { label: 'Yes. Stop leaving him off the guest list.', to: 'spirit', orthodox: true, said: 'Yes, the Holy Spirit is God' },
+      { label: 'Yes. Stop leaving him off the guest list.', to: 'spirit', orthodox: true, said: 'Yes, the Holy Spirit is God',
+        settled:
+          'The Creed of 325 said of the Spirit only: “And in the Holy Spirit.” Basil of Caesarea wrote a book to fill the gap, and the council of 381 added the rest: the Lord, the giver of life, worshipped and glorified with the Father and the Son.' },
       { label: 'No: the highest of the ministering spirits', to: 'pneumatomachian', said: 'No, the Spirit is the highest of the ministering spirits' },
     ],
   },
@@ -217,7 +245,9 @@ export const QUIZ: Record<string, Node> = {
     gloss: 'One Latin word: filioque. A thousand years and counting.',
     options: [
       { label: '…the Father alone', to: 'eastern', said: 'The Spirit proceeds from the Father' },
-      { label: '…the Father and the Son', to: 'mystery', orthodox: true, said: 'The Spirit proceeds from the Father and the Son' },
+      { label: '…the Father and the Son', to: 'mystery', orthodox: true, said: 'The Spirit proceeds from the Father and the Son',
+        settled:
+          'Filioque entered the Creed in Spain, by tradition at the Council of Toledo in 589, to make a point against the Arian Visigoths. Pope Leo III agreed with the doctrine and still had the Creed engraved on silver shields without the word. Rome began singing it in 1014.' },
       { label: '…the Father, through the Son', to: 'florence', said: 'The Spirit proceeds from the Father, through the Son' },
     ],
   },
@@ -226,7 +256,9 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'Do you feel like you understand the Trinity now?',
     options: [
       { label: 'Yes! I can feel it in my bones.', to: 'messalian', said: 'Yes, I understand the Trinity! I can feel it in my bones.' },
-      { label: 'No. It is an ineffable mystery.', to: 'grace', orthodox: true, said: 'No, I do not understand the Trinity. It is an ineffable mystery.' },
+      { label: 'No. It is an ineffable mystery.', to: 'grace', orthodox: true, said: 'No, I do not understand the Trinity. It is an ineffable mystery.',
+        settled:
+          'The Fourth Lateran Council, 1215: between Creator and creature no likeness can be noted without a greater unlikeness. Augustine is said to have learned it from a child on a beach, who was pouring the sea into a hole in the sand.' },
     ],
   },
 
@@ -236,7 +268,9 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'Can you, by your own free will and without the help of grace, choose the good and keep the commandments?',
     gloss: 'An appendix. Not strictly Trinitarian, but while we have you here.',
     options: [
-      { label: 'Absolutely not. Have you met me?', to: 'ministers', orthodox: true, said: 'No, I cannot choose the good without grace' },
+      { label: 'Absolutely not. Have you met me?', to: 'ministers', orthodox: true, said: 'No, I cannot choose the good without grace',
+        settled:
+          'Pelagius, a British monk, was scandalised by a prayer of Augustine’s: “Give what you command, and command what you will.” The Council of Carthage took Augustine’s side in 418, and the Council of Orange again in 529.' },
       { label: 'Yes: ought implies can', to: 'pelagian', said: 'Yes, what I ought to do, I can do without grace' },
     ],
   },
@@ -244,7 +278,9 @@ export const QUIZ: Record<string, Node> = {
     kind: 'q',
     prompt: 'The priest who baptised you turns out to have been a scoundrel. Was your baptism valid?',
     options: [
-      { label: 'Yes. The sacrament is Christ’s, not the priest’s.', to: 'icons', orthodox: true, said: 'Yes, my baptism was valid: the sacrament is Christ’s, not the priest’s' },
+      { label: 'Yes. The sacrament is Christ’s, not the priest’s.', to: 'icons', orthodox: true, said: 'Yes, my baptism was valid: the sacrament is Christ’s, not the priest’s',
+        settled:
+          'After Diocletian’s persecution, the Donatists of North Africa refused sacraments from clergy who had handed over the Scriptures. Arles ruled against them in 314. Augustine gave the reason: Peter may baptise, or Judas, and either way it is Christ who baptises.' },
       { label: 'No. Do it again, properly this time.', to: 'donatist', said: 'No, my baptism was not valid. Do it again.' },
     ],
   },
@@ -253,7 +289,9 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'May one paint a picture of Christ and venerate it?',
     gloss: 'Second Council of Nicaea, AD 787.',
     options: [
-      { label: 'Yes. The honour passes to the one depicted.', to: 'faith', orthodox: true, said: 'Yes, one may venerate a picture of Christ: the honour passes to the one depicted' },
+      { label: 'Yes. The honour passes to the one depicted.', to: 'faith', orthodox: true, said: 'Yes, one may venerate a picture of Christ: the honour passes to the one depicted',
+        settled:
+          'The emperor Leo III began pulling down images around 726. John of Damascus answered from the Caliph’s territory, out of reach: God took a face, so a face may be painted. The empress Irene’s council of 787 agreed. Your answer is its wording, borrowed from St. Basil.' },
       { label: 'No. Thou shalt not make unto thee any graven image.', to: 'iconoclast', said: 'No, one may not: thou shalt not make unto thee any graven image' },
     ],
   },
@@ -451,6 +489,16 @@ export const QUIZ: Record<string, Node> = {
     blurb:
       'Apollinaris taught that Christ had a human body and soul, but that the divine Word took the place of the human mind. Gregory of Nazianzus answered: “What has not been assumed has not been healed.” If he had no human mind, ours is not saved.',
   },
+  miaphysite: {
+    kind: 'r',
+    seal: 'schism',
+    title: 'Miaphysite',
+    when: 'Chalcedon, AD 451',
+    cont: { label: 'Read on regardless', to: 'wills' },
+    blurb:
+      'Not a Eutychian, whatever Chalcedon supposed. The Coptic, Armenian, Ethiopian and Syriac churches kept St. Cyril’s own formula: one nature, fully divine and fully human, with nothing dissolved. They never accepted the council. Since the 1970s Rome has agreed that the quarrel was mostly over vocabulary. It took fifteen centuries.',
+  },
+
   eutychian: {
     kind: 'r',
     seal: 'anathema',
@@ -543,7 +591,8 @@ export const QUIZ: Record<string, Node> = {
     title: 'Ecumenist',
     when: 'Florence, 1439',
     blurb:
-      'From the Father, through the Son: the formula the Council of Florence used to reunite East and West in 1439. Every bishop signed but one, Mark of Ephesus. Then the delegates went home, and their congregations sided with Mark.',
+      'From the Father, through the Son: the formula the Council of Florence used to reunite East and West in 1439. Every bishop signed but one, Mark of Ephesus. Then the delegates went home, and their congregations sided with Mark. Rome still counts the formula sound.',
+    cont: { label: 'Read on regardless', to: 'mystery' },
   },
   messalian: {
     kind: 'r',

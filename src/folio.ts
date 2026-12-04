@@ -885,6 +885,7 @@ function coverPage(pen: Pen, hover: string | null, rnd: () => number): Omit<Art,
     y += S * 1.13 + F * 1.2;
     const lines: { t: string; style: string; link?: boolean }[] = [
       { t: 'Test your theological and Christological firmness, if you dare!', style: 'italic' },
+      { t: 'The answer key is Roman Catholic.', style: 'italic' },
       { t: 'Want some help? Here is the Nicene Creed.', style: '', link: true },
       { t: 'Want to have some fun? Ignore it.', style: '' },
     ];
@@ -949,8 +950,36 @@ function coverPage(pen: Pen, hover: string | null, rnd: () => number): Omit<Art,
     hits,
     reveal: [0, 0, 0, 0],
     seal: null,
-    text: 'Into which Trinitarian heresy hast thou fallen? A quiz in the form of a book. Test your theological and Christological firmness, if you dare!',
+    text: 'Into which Trinitarian heresy hast thou fallen? A quiz in the form of a book. Test your theological and Christological firmness, if you dare! The answer key is Roman Catholic.',
   };
+}
+
+/** How the answer just given came to be the right one, if it was. */
+function storyOf(path: string[]): string | null {
+  if (path.length < 2) return null;
+  const q = QUIZ[path[path.length - 2]];
+  if (q.kind !== 'q') return null;
+  const o = q.options.find((x) => x.to === path[path.length - 1]);
+  return o?.orthodox ? (o.settled ?? null) : null;
+}
+
+/** The story, under its rubric. Returns the height it took. */
+function tellStory(pen: Pen, story: string, x: number, y: number, tw: number, F: number, sf: number, draw: boolean): number {
+  const c = pen.ink;
+  pen.font(sf, BODY, 'italic');
+  const lines = wrap(pen, story, () => tw);
+  if (draw) {
+    pen.font(F * 0.62, BODY, '', '600');
+    c.save();
+    c.letterSpacing = `${F * 0.14}px`;
+    c.fillStyle = RUBRIC;
+    c.fillText('RIGHTLY ANSWERED', x, y);
+    c.restore();
+    pen.font(sf, BODY, 'italic');
+    c.fillStyle = INK;
+    lines.forEach((t, i) => c.fillText(t, x, y + F * 0.5 + sf * 1.3 * (i + 0.85)));
+  }
+  return F * 0.5 + lines.length * sf * 1.3;
 }
 
 function questionPage(pen: Pen, path: string[], hover: string | null, rnd: () => number, spread: boolean, seedN: number) {
@@ -963,11 +992,19 @@ function questionPage(pen: Pen, path: string[], hover: string | null, rnd: () =>
   const no = path.filter((p) => QUIZ[p].kind === 'q').length;
   const F0 = clamp(Math.min(w / 17, h / 26), 13, 30);
   let headF = F0;
+  // in an open book the story of the last answer is on the facing page; on a single leaf it heads this one
+  const story = spread ? null : storyOf(path);
   const b = fit(h - m.t - m.b, F0, (F) => {
     const ops: (() => void)[] = [];
     let y = m.t;
     headF = F;
     y += F * 2.1;
+    if (story) {
+      const sy = y - F * 0.2;
+      ops.push(() => tellStory(pen, story, m.l, sy, tw, F, F * 0.74, true));
+      y = sy + tellStory(pen, story, m.l, sy, tw, F, F * 0.74, false) + F * 1.3;
+    }
+    const qTop = y;
     const px = F * 1.12, lh = px * 1.36;
     const box = lh * 2.7, gap = F * 0.5;
     const first = q.prompt.match(/^[“"‘']?(\S)/)!;
@@ -1021,7 +1058,7 @@ function questionPage(pen: Pen, path: string[], hover: string | null, rnd: () =>
       ops.push(op.draw);
       y += op.height + F * 0.6;
     });
-    const rule = { y0: m.t + F * 2.1 + lh * 0.8, step: lh };
+    const rule = { y0: qTop + lh * 0.8, step: lh };
     ops.unshift(() => ruling(pen, m.l, m.l + tw, rule.y0, Math.min(h - m.b, y), rule.step));
     return { height: y - m.t, draw: () => ops.forEach((f) => f()) };
   });
@@ -1044,7 +1081,7 @@ function questionPage(pen: Pen, path: string[], hover: string | null, rnd: () =>
     hits,
     reveal: [0, 0, 0, 0] as [number, number, number, number],
     seal: null,
-    text: `Question ${no}. ${q.prompt}${q.gloss ? ' (' + q.gloss + ')' : ''}`,
+    text: `${story ? 'Rightly answered. ' + story + ' ' : ''}Question ${no}. ${q.prompt}${q.gloss ? ' (' + q.gloss + ')' : ''}`,
   };
 }
 
@@ -1238,10 +1275,11 @@ function treePage(pen: Pen, path: string[], hover: string | null, rnd: () => num
   pen.font(F * 0.82, BODY, 'italic');
   pen.ink.textAlign = 'center';
   pen.ink.fillStyle = INK;
-  const sub = done ? 'Every road in this book. Thine is gilded.' : 'Every road in this book.';
-  pen.ink.fillText(sub, cx, y + F * 0.6);
+  const sub = (done ? 'Every road in this book. Thine is gilded.' : 'Every road in this book.') + ' Any knot or leaf may be opened.';
+  const subLines = wrap(pen, sub, () => tw);
+  subLines.forEach((t, i) => pen.ink.fillText(t, cx, y + F * (0.6 + i * 0.95)));
   pen.ink.textAlign = 'left';
-  y += F * 1.4;
+  y += F * (1.4 + (subLines.length - 1) * 0.95);
 
   // what the colours of the wax mean
   {
@@ -1404,13 +1442,16 @@ function treePage(pen: Pen, path: string[], hover: string | null, rnd: () => num
         if (onPath.has(lf.id) && branchGold) goldLine(q, fs * 0.18);
         else inkLine(q, fs * 0.1, 0.55);
       }
-      // the twig's knot
+      // the twig's knot: a question off the main road
+      const tk = `knot:${g.to}`;
       ink.save();
       ink.fillStyle = branchGold ? INK : RUBRIC;
       ink.beginPath();
-      ink.arc(ax, ay, rT * 0.55, 0, 6.283);
+      ink.arc(ax, ay, rT * (hover === tk ? 0.85 : 0.55), 0, 6.283);
       ink.fill();
       ink.restore();
+      const kr = Math.max(rT, 9);
+      hits.push({ key: tk, kind: 'go', label: `A side question: ${(QUIZ[g.to] as Question).prompt}`, path: pathTo(g.to), x: ax - kr, y: ay - kr, w: kr * 2, h: kr * 2 });
     }
     for (const lf of leaves) {
       const mine = lf.id === last && branchGold;
@@ -1496,12 +1537,24 @@ function treePage(pen: Pen, path: string[], hover: string | null, rnd: () => num
       }
       hits.push({ key, kind: 'go', label: `${label}: open this verdict`, path: pathTo(id), x: Math.min(lx, tx - r) - 4, y: ly - fs * 1.1, w: Math.max(lw, r * 2) + 8, h: y0 + r - ly + fs * 1.1 });
     } else {
+      // each knot opens its question
+      const key = `knot:${id}`, hov = hover === key;
+      if (hov) {
+        ink.save();
+        ink.fillStyle = RUBRIC;
+        ink.beginPath();
+        ink.arc(tx, y0, r, 0, 6.283);
+        ink.fill();
+        ink.restore();
+      }
       pen.font(fs * 0.62, BODY, '', '600');
       ink.save();
       ink.textAlign = 'center';
-      ink.fillStyle = INK;
+      ink.fillStyle = hov ? 'rgb(240,231,208)' : INK;
       ink.fillText(roman(i + 1), tx, y0 + fs * 0.22);
       ink.restore();
+      const gapY = Math.abs(ys[0] - ys[1]), hw = Math.max(r * 1.6, 12);
+      hits.push({ key, kind: 'go', label: `Quæstio ${roman(i + 1).toUpperCase()}: open this question`, path: pathTo(id), x: tx - hw, y: y0 - gapY / 2, w: hw * 2, h: gapY });
     }
   });
   vine(pen, m.l * 0.5, m.t + 8, h - m.b, rnd, m.l * 0.42);
@@ -1695,8 +1748,9 @@ function versoPage(pen: Pen, spec: Spec, rnd: () => number, seedN: number) {
     const o = q.options.find((x) => x.to === path[i + 1])!;
     return { n: roman(++k), label: o.said ?? o.label, off: !o.orthodox };
   });
-  const top = m.t + F * 2.6;
+  let top = m.t + F * 2.6;
   const noteKey = node.kind === 'q' || NOTES[id] ? id : node.seal;
+  const story = storyOf(path);
   if (!steps.length) {
     pen.font(F * 0.95, BODY, 'italic');
     c.textAlign = 'center';
@@ -1706,18 +1760,23 @@ function versoPage(pen: Pen, spec: Spec, rnd: () => number, seedN: number) {
     marginalia(pen, id, noteKey, cx, top + F * 2.5, tw, h - m.b - top - F * 2.5, F, seedN);
     return 'The facing page. Here begins the book.';
   }
+  // first, how the last answer came to be the right one
+  if (story) top += tellStory(pen, story, m.l, top, tw, F, F * 0.8, true) + F * 1.4;
   // the road so far: shrink until it leaves the scribe some room at the foot
   const avail = h - m.b - top;
   let f = F * 0.86, rows: { n: string; lines: string[]; off: boolean }[] = [], used = 0;
+  const gapK = steps.length > 12 ? 0.22 : 0.38; // a long road is set closer
   const numW = () => f * 2.4;
-  for (let k = 0; k < 12; k++) {
+  for (let k = 0; k < 14; k++) {
+    // long answers are cut to fewer lines before the hand gets too small to read
+    const cap = k < 2 ? 3 : k < 4 ? 2 : 1;
     pen.font(f, BODY);
     rows = steps.map((s) => {
       let lines = wrap(pen, s.label, () => tw - numW());
-      if (lines.length > 3) lines = [lines[0], lines[1], lines[2].replace(/\s+\S*$/, '') + '…'];
+      if (lines.length > cap) lines = [...lines.slice(0, cap - 1), lines[cap - 1].replace(/\s+\S*$/, '') + '…'];
       return { n: s.n, lines, off: s.off };
     });
-    used = F * 1.9 + rows.reduce((a, r) => a + r.lines.length * f * 1.22 + f * 0.38, 0);
+    used = F * 1.9 + rows.reduce((a, r) => a + r.lines.length * f * 1.22 + f * gapK, 0);
     if (used <= avail * (steps.length > 15 ? 0.9 : steps.length > 9 ? 0.72 : 0.62)) break;   // a long road still leaves a line or two for the scribe
     f *= 0.93;
   }
@@ -1737,10 +1796,10 @@ function versoPage(pen: Pen, spec: Spec, rnd: () => number, seedN: number) {
     pen.font(f, BODY, r.off ? 'italic' : '');
     c.fillStyle = r.off ? RUBRIC : INK;
     r.lines.forEach((t, i) => c.fillText(t, m.l + numW(), y + f * (0.88 + i * 1.22)));
-    y += r.lines.length * f * 1.22 + f * 0.38;
+    y += r.lines.length * f * 1.22 + f * gapK;
   }
   marginalia(pen, id, noteKey, cx, y + F * 0.4, tw, h - m.b - y - F * 0.4, F, seedN);
-  return 'The facing page: your answers so far. ' + steps.map((s) => `${s.n}. ${s.label}`).join(' ');
+  return 'The facing page. ' + (story ? 'Rightly answered. ' + story + ' ' : '') + 'Your answers so far. ' + steps.map((s) => `${s.n}. ${s.label}`).join(' ');
 }
 
 export function composeVerso(spec: Spec, w: number, h: number, scale: number, flat: boolean): Art {
