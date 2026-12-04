@@ -13,7 +13,7 @@ export const NOTES: Record<string, string> = {
   existed: 'Somebody wrote all this down. My hand can attest it.',
   kids: 'The cat hath walked upon this leaf. Forgive her.',
   became: 'Before all ages. It is cold in the scriptorium.',
-  born: 'The year is not what is asked. Read it again.',
+  born: 'The abbot put this to me at supper. I said Tuesday.',
   incarnate: 'Saint Luke hath the answer, in his first chapter.',
   theotokos: 'They rioted at Ephesus over one word. I only copy them.',
   natures: 'Four adverbs at Chalcedon, and I must gild every one.',
