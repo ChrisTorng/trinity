@@ -285,7 +285,7 @@ function arrive(dir: 1 | -1) {
     shown.revealAt = null;
     shown.sealAt = null;
   }
-  document.title = v?.kind === 'r' ? `${(v as Verdict).title} · Into which Trinitarian heresy hath ye fallen?` : 'Into which Trinitarian heresy hath ye fallen?';
+  document.title = v?.kind === 'r' ? `${(v as Verdict).title} · Into which Trinitarian heresy hast thou fallen?` : 'Into which Trinitarian heresy hast thou fallen?';
   live.textContent = shown.art.text;
   buildHits();
   prewarm();
@@ -367,7 +367,7 @@ function showCard(path: string[]) {
   const v = QUIZ[path[path.length - 1]] as Verdict;
   const url = framed ? '' : location.href.split('#')[0] + hashFor({ view: 'node', path });
   const what = v.seal === 'extra' ? `I stand outside the walls: ${v.title}.` : `I have been found to be ${/^[AEIOU]/.test(v.title) ? 'an' : 'a'} ${v.title}.`;
-  cardWords = `${what} Into which Trinitarian heresy hath ye fallen?${url ? ' ' + url : ''}`;
+  cardWords = `${what} Into which Trinitarian heresy hast thou fallen?${url ? ' ' + url : ''}`;
   const c = card(path);
   const img = cardEl.querySelector('img')!;
   img.src = c.toDataURL('image/png');

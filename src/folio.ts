@@ -856,7 +856,7 @@ function coverPage(pen: Pen, hover: string | null, rnd: () => number): Omit<Art,
   const b = fit(avail, F0, (F) => {
     const ops: (() => void)[] = [];
     let y = m.t + F * 0.4;
-    const titles: [string, number][] = [['Into which', 1.25], ['Trinitarian', 2.35], ['Heresy', 2.35], ['hath ye fallen?', 1.25]];
+    const titles: [string, number][] = [['Into which', 1.25], ['Trinitarian', 2.35], ['Heresy', 2.35], ['hast thou fallen?', 1.25]];
     const sizes = titles.map(([t, k]) => {
       pen.font(F * k, UNCIAL);
       const tw0 = pen.measure(t);
@@ -949,7 +949,7 @@ function coverPage(pen: Pen, hover: string | null, rnd: () => number): Omit<Art,
     hits,
     reveal: [0, 0, 0, 0],
     seal: null,
-    text: 'Into which Trinitarian heresy hath ye fallen? A quiz in the form of a book. Test your theological and Christological firmness, if you dare!',
+    text: 'Into which Trinitarian heresy hast thou fallen? A quiz in the form of a book. Test your theological and Christological firmness, if you dare!',
   };
 }
 
@@ -1531,10 +1531,8 @@ function colophonPage(pen: Pen, hover: string | null, rnd: () => number): Omit<A
   const paras: Para[] = [
     { t: 'Compiled by Rachel Shu.', link: { text: 'Rachel Shu', href: 'https://rachelshu.com', label: 'Rachel Shu (opens in a new tab)', key: 'link-rachel' } },
     { t: 'Created with Claude, a scribe who feeleth not the cold and complained of it anyway.', link: { text: 'Claude', href: 'https://claude.ai', label: 'Claude (opens in a new tab)', key: 'link-claude' } },
-    { t: 'With special thanks to Gavriel Kleinwaks, Viv Belenky, Sean Groody and Zac Hill. Any heresies that remain are the compiler’s own.', gap: 0.9 },
-    { t: 'No calves were harmed: the vellum is procedural.', k: 0.84, style: 'italic', col: FADED, gap: 0.9 },
-    { t: 'Nihil obstat: none sought. Imprimatur: none given.', k: 0.84, style: 'italic', col: FADED, gap: 0.1 },
-    { t: 'Whoso stealeth this book, anathema sit.', k: 0.84, style: 'italic', col: FADED, gap: 0.1 },
+    { t: 'With special thanks to Gavriel Kleinwaks, Viv Belenky, Sean Groody, Zac Hill and the commenters of Hacker News.', gap: 0.9 },
+    { t: 'Any heresies that remain are the compiler’s own.', style: 'italic', gap: 0.35 },
     { t: 'This is the second recension. The first was made at Christmas 2024, for a hackathon: read the original.', k: 0.84, gap: 1.1, link: { text: 'read the original', href: ORIGINAL, label: 'Read the original 2024 version (opens in a new tab)', key: 'link-original' } },
   ];
   // a linked phrase is held together through the wrap by standing a letter in for its spaces
@@ -1618,7 +1616,7 @@ function colophonPage(pen: Pen, hover: string | null, rnd: () => number): Omit<A
     reveal: [0, 0, 0, 0],
     seal: null,
     text:
-      'Colophon. Compiled by Rachel Shu. Created with Claude. With special thanks to Gavriel Kleinwaks, Viv Belenky, Sean Groody and Zac Hill. ' +
+      'Colophon. Compiled by Rachel Shu. Created with Claude. With special thanks to Gavriel Kleinwaks, Viv Belenky, Sean Groody, Zac Hill and the commenters of Hacker News. ' +
       'This is the second recension; the first was made at Christmas 2024, and a link leads to the original.',
   };
 }
@@ -1795,7 +1793,7 @@ export function card(path: string[]): HTMLCanvasElement {
   c.save();
   c.letterSpacing = '4px';
   c.fillStyle = RUBRIC;
-  c.fillText('INTO WHICH TRINITARIAN HERESY HATH YE FALLEN?', x0, 92);
+  c.fillText('INTO WHICH TRINITARIAN HERESY HAST THOU FALLEN?', x0, 92);
   c.restore();
   let T = 104;
   pen.font(T, UNCIAL);

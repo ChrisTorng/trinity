@@ -1,7 +1,7 @@
 {
   "name": "trinity",
   "version": "1.0.0",
-  "description": "Into which Trinitarian heresy hath ye fallen? An illuminated-manuscript quiz.",
+  "description": "Into which Trinitarian heresy hast thou fallen? An illuminated-manuscript quiz.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

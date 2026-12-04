@@ -1,4 +1,4 @@
-# Into which Trinitarian heresy hath ye fallen?
+# Into which Trinitarian heresy hast thou fallen?
 
 A quiz in the form of an illuminated manuscript. Answer questions about the Trinity and the person of Christ, turn the vellum pages, and receive a verdict sealed in wax: ANATHEMA SIT for most of the ancient heresies, NIHIL OBSTAT if you make it through all eighteen dilemmas. Afterwards the Tree of Heresies shows every road through the book with yours in gold.
 
