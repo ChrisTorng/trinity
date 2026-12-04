@@ -225,8 +225,8 @@ export const QUIZ: Record<string, Node> = {
     kind: 'q',
     prompt: 'Do you feel like you understand the Trinity now?',
     options: [
-      { label: 'No. It is an ineffable mystery.', to: 'grace', orthodox: true, said: 'No, I do not understand the Trinity. It is an ineffable mystery.' },
       { label: 'Yes! I can feel it in my bones.', to: 'messalian', said: 'Yes, I understand the Trinity! I can feel it in my bones.' },
+      { label: 'No. It is an ineffable mystery.', to: 'grace', orthodox: true, said: 'No, I do not understand the Trinity. It is an ineffable mystery.' },
     ],
   },
 
