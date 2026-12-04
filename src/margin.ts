@@ -22,7 +22,7 @@ export const NOTES: Record<string, string> = {
   analogy: 'Writing crooks the back and dims the sight.',
   divine: 'Pleasant is the sun today upon these margins.',
   spirit: 'My candle is nearly out.',
-  mystery: 'A hard page, and a weary work to read it.',
+  mystery: 'Someone hath eaten my bread, and I know who.',
   grace: 'Finished? No. The abbot hath found more.',
   ministers: 'Pray for the scribe. He is a sinner, and cold.',
   icons: 'I drew the snail. Venerate it not.',
