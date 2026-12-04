@@ -181,7 +181,7 @@ export const QUIZ: Record<string, Node> = {
       { label: 'God the Son', to: 'analogy', orthodox: true, said: 'God the Son suffered on the cross' },
       { label: 'God the Father, actually', to: 'patripassian', said: 'God the Father suffered on the cross' },
       { label: 'Nobody. God cannot suffer.', to: 'docetist', said: 'Nobody suffered: God cannot suffer' },
-      { label: 'Simon of Cyrene', to: 'basilidean', said: 'Simon of Cyrene suffered on the cross' },
+      { label: 'They accidentally crucified someone else', to: 'basilidean', said: 'They accidentally crucified someone else' },
     ],
   },
   analogy: {
