@@ -127,8 +127,8 @@ export const QUIZ: Record<string, Node> = {
   },
   born: {
     kind: 'q',
-    prompt: 'The Son of God was born twice: once of the Father, and once of the Virgin Mary. When was the first?',
-    gloss: 'The Creed calls the first “begotten”.',
+    prompt: 'The Son’s nativity is twofold: once of the Father, and once of the Virgin Mary. When was the first?',
+    gloss: 'Duplex nativitas, the theologians call it. The Creed calls the first “begotten”.',
     options: [
       { label: 'Begotten of the Father, before all ages', to: 'incarnate', orthodox: true, said: 'He was begotten of the Father, before all ages' },
       { label: 'Around the year 0', to: 'confused', said: 'His first birth was around the year 0' },
