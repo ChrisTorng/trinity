@@ -14,7 +14,7 @@ export const NOTES: Record<string, string> = {
   kids: 'Pangur hath been at the ink again.',
   became: 'It is cold in the scriptorium, and the abbot hath hidden the wine.',
   born: 'The abbot put this to me at supper. I said Tuesday.',
-  incarnate: 'Thank God it will soon be dark.',
+  incarnate: 'The brother beside me hummeth. I have asked him twice.',
   theotokos: 'Brother Cormac hath taken my good knife.',
   natures: 'The gold leaf came today. I am not to breathe near it.',
   wills: 'The candle gutters. I shall finish this by Compline.',
