@@ -254,7 +254,7 @@ export const QUIZ: Record<string, Node> = {
     gloss: 'Second Council of Nicaea, AD 787.',
     options: [
       { label: 'Yes. The honour passes to the one depicted.', to: 'faith', orthodox: true, said: 'Yes, one may venerate a picture of Christ: the honour passes to the one depicted' },
-      { label: 'No: thou shalt not make unto thee any graven image', to: 'iconoclast', said: 'No: thou shalt not make unto thee any graven image' },
+      { label: 'No. Thou shalt not make unto thee any graven image.', to: 'iconoclast', said: 'No, one may not: thou shalt not make unto thee any graven image' },
     ],
   },
 
