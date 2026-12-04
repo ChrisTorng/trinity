@@ -132,8 +132,8 @@ export const QUIZ: Record<string, Node> = {
     gloss: 'Duplex nativitas, the theologians call it.',
     options: [
       { label: 'Before all ages', to: 'incarnate', orthodox: true, said: 'His first birth was before all ages, of the Father' },
-      { label: 'Around the year 0', to: 'confused', said: 'His first birth was around the year 0' },
-      { label: 'Between 6 and 4 BC, if you trust Josephus', to: 'scholar', said: 'His first birth was somewhere between 6 and 4 BC' },
+      { label: 'The year 0', to: 'confused', said: 'His first birth was in the year 0' },
+      { label: 'Between 6 and 4 BC', to: 'scholar', said: 'His first birth was somewhere between 6 and 4 BC' },
     ],
   },
   incarnate: {
