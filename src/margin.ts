@@ -17,7 +17,7 @@ export const NOTES: Record<string, string> = {
   incarnate: 'Saint Luke hath the answer, in his first chapter.',
   theotokos: 'They rioted at Ephesus over one word. I only copy them.',
   natures: 'Four adverbs at Chalcedon, and I must gild every one.',
-  wills: 'I will finish this page. Or I will not. It depends which will.',
+  wills: 'The candle gutters. I shall finish this by Compline.',
   cross: 'Here my pen failed me a while.',
   analogy: 'Every picture of it is a heresy. The abbot checked.',
   divine: 'A longer creed. More vellum. No one asketh the scribe.',

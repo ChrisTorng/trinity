@@ -170,8 +170,8 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'And how many wills had he?',
     gloss: 'Third Council of Constantinople, AD 680–81.',
     options: [
-      { label: 'Two. How else could he pray, “not my will, but thine”?', to: 'cross', orthodox: true, said: 'He had two wills, divine and human: “not my will, but thine”' },
-      { label: 'One: he never willed anything but what God willed', to: 'monothelite', said: 'He had one will: he never willed anything but what God willed' },
+      { label: 'Two. “Not my will, but thine.”', to: 'cross', orthodox: true, said: 'He had two wills: “not my will, but thine”' },
+      { label: 'One. “I and the Father are one.”', to: 'monothelite', said: 'He had one will: “I and the Father are one”' },
     ],
   },
   cross: {
