@@ -20,6 +20,7 @@ npm run typecheck
 - `src/graph.ts`: graph checks, shortest paths for deep links, scoring, Roman numerals.
 - `src/folio.ts`: composes each page on Canvas2D into two layers. `ink` is what the scribe wrote. `mat` carries gold leaf (green channel) and how high it stands off the skin (red channel). Also the Scutum Fidei, the tree layout and the wax seals.
 - `src/gl.ts`, `src/shaders.ts`: raw WebGL2, no libraries. Procedural vellum, iron-gall ink, burnished and cracked gold that catches the candle, the cylinder page curl with ink showing through the verso, and the seal drop.
+- `src/margin.ts`, `src/quill.ts`, `src/drollery.ts`: the scribe's marginal notes, the quill that draws (nib-angle strokes, tempera washes, hatching, gold), and the cast of marginal creatures with the pages they belong to. View them all at `/scripts/sheet.html` on the dev server.
 - `src/main.ts`: routing (`#creed-word-son`, `#arbor-…` for the tree), the candle following the pointer, transparent buttons laid over the page for keyboard and screen readers (number keys pick answers, ← goes back).
 - `src/audio.ts`: every sound synthesised with WebAudio: page turns, quill scratches, the stamp, an inharmonic church bell, a small choir.
 

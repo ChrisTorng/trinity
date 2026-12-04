@@ -17,7 +17,8 @@ npm run typecheck
 ## How it's made
 
 - `src/quiz.ts`: the whole book as data. Questions (`kind: 'q'`) point to other questions or to verdicts (`kind: 'r'`). Mark exactly one answer per question `orthodox: true`; that path is the trunk of the tree and the score.
-- `src/margin.ts`: the scribe's marginal notes (one per page) and the creatures he drew.
+- `src/margin.ts`: the scribe's marginal notes, one per page.
+- `src/quill.ts`, `src/drollery.ts`: the marginal drawings. `quill.ts` is the pen: strokes that swell and thin with the angle of the nib, tempera washes, hatching, gold leaf. `drollery.ts` is the cast (the rabbit knight, Pangur, the bishop-snail…) and which page gets which. `scripts/sheet.html` is a contact sheet of them all, for the dev server.
 - `src/graph.ts`: graph checks, shortest paths for deep links, scoring, Roman numerals.
 - `src/folio.ts`: composes each page on Canvas2D into two layers. `ink` is what the scribe wrote. `mat` carries gold leaf (green channel) and how high it stands off the skin (red channel). Also the Scutum Fidei, the tree layout and the wax seals.
 - `src/gl.ts`, `src/shaders.ts`: raw WebGL2, no libraries. Procedural vellum, iron-gall ink, burnished and cracked gold that catches the candle, the cylinder page curl with ink showing through the verso, and the seal drop.

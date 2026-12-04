@@ -4,7 +4,8 @@
 // The shader turns those into vellum, gilding and shadow.
 import { BODY, hand as HAND, UNCIAL } from './fonts';
 import { folio, MAX_SCORE, pathTo, roman, score, spine } from './graph';
-import { creatureFor, drawCreature, NOTES } from './margin';
+import { NOTES } from './margin';
+import { creatureFor, drawCreature } from './drollery';
 import { QUIZ, SEALS, WAX, type Question, type Seal, type Verdict } from './quiz';
 
 export type Hit = {
@@ -822,13 +823,13 @@ function marginalia(pen: Pen, id: string, noteKey: string, cx: number, top: numb
   if (cur) lines.push(cur);
   const lh = fs * 1.32;
   const textH = lines.length * lh;
-  const size = clamp(Math.min(width / 4.6, (height - textH - fs) / 1.45), 0, 92);
+  const size = clamp(Math.min(width / 4.0, (height - textH - fs) / 1.45), 0, 112);
   // when the road fills the page there is no room for a creature, but the note can still go at the foot
-  const beast = size >= 28;
+  const beast = size >= 40;
   if (!beast && height < textH + fs * 1.2) return;
   const total = beast ? size * 1.4 + fs * 0.9 + textH : textH;
   const y0 = top + (height - total) * (beast ? 0.5 : 0.7);
-  if (beast) drawCreature(c, creatureFor(id, seed), cx - size * 0.15, y0 + size * 1.3, size);
+  if (beast) drawCreature(c, creatureFor(id, noteKey, seed), cx - size * 0.15, y0 + size * 1.3, size, seed, (shape) => pen.gold(shape, 0.45, 0.8));
   c.save();
   c.translate(cx, beast ? y0 + size * 1.4 + fs * 1.6 : y0 + fs * 0.8);
   c.rotate(-0.022);
@@ -1555,7 +1556,7 @@ function versoPage(pen: Pen, spec: Spec, rnd: () => number, seedN: number) {
       return { n: s.n, lines, off: s.off };
     });
     used = F * 1.9 + rows.reduce((a, r) => a + r.lines.length * f * 1.22 + f * 0.38, 0);
-    if (used <= avail * (steps.length > 15 ? 0.9 : steps.length > 9 ? 0.84 : 0.7)) break;   // a long road still leaves a line or two for the scribe
+    if (used <= avail * (steps.length > 15 ? 0.9 : steps.length > 9 ? 0.72 : 0.62)) break;   // a long road still leaves a line or two for the scribe
     f *= 0.93;
   }
   pen.font(F * 0.62, BODY, '', '600');
