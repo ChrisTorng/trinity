@@ -24,7 +24,12 @@ export type Seal =
 export type Option = { label: string; to: string; orthodox?: boolean; said?: string };
 /** `glossLink` turns one phrase of the gloss into a quiet link. */
 export type Question = { kind: 'q'; prompt: string; options: Option[]; gloss?: string; glossLink?: { text: string; href: string; label: string } };
-export type Verdict = { kind: 'r'; title: string; blurb: string; seal: Seal; when?: string };
+/** `cont` lets a reader carry on past this verdict; `alt` swaps the blurb when the road passed through `after`. */
+export type Verdict = {
+  kind: 'r'; title: string; blurb: string; seal: Seal; when?: string;
+  cont?: { label: string; to: string };
+  alt?: { after: string; blurb: string };
+};
 export type Node = Question | Verdict;
 
 export const ROOT = 'creed';
@@ -211,7 +216,7 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'And the Holy Spirit proceeds from…',
     options: [
       { label: 'The Father alone, as the Greeks have always said', to: 'eastern', said: 'The Spirit proceeds from the Father' },
-      { label: 'The Father and the Son (filioque)', to: 'mystery', orthodox: true, said: 'The Spirit proceeds from the Father and the Son' },
+      { label: 'The Father and the Son', to: 'mystery', orthodox: true, said: 'The Spirit proceeds from the Father and the Son' },
       { label: 'The Father, through the Son. Compromise!', to: 'florence', said: 'The Spirit proceeds from the Father, through the Son' },
     ],
   },
@@ -526,6 +531,7 @@ export const QUIZ: Record<string, Node> = {
     kind: 'r',
     seal: 'schism',
     title: 'Eastern Orthodox',
+    cont: { label: 'Read on regardless', to: 'mystery' },
     when: 'Constantinople, 1054',
     blurb:
       'Not a heretic at all, at least not in your own Church’s eyes. The original Creed says the Spirit proceeds “from the Father”. The West added filioque, “and the Son”, and Rome and Constantinople have been divided over it since 1054. Follow the gourd.',
@@ -574,6 +580,11 @@ export const QUIZ: Record<string, Node> = {
     kind: 'r',
     seal: 'nihil',
     title: 'Of the True Faith',
+    alt: {
+      after: 'eastern',
+      blurb:
+        'Deo gratias! You have navigated every major Christological heresy, and an appendix besides, holding to the Creed as Constantinople recites it: from the Father, and no filioque. Rome would call that a schism; Constantinople would call it the original. You do not understand the Trinity, and that is precisely the right answer.',
+    },
     blurb:
       'Deo gratias! Congratulations: you have successfully navigated every major Christological heresy, and an appendix besides, in line with the Nicene Creed as the Catholic Church recites it, filioque and all. You do not understand the Trinity, and that is precisely the right answer.',
   },

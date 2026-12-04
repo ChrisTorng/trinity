@@ -25,6 +25,9 @@ export function problems(quiz: Record<string, Node> = QUIZ, root = ROOT): string
         if (!quiz[o.to]) out.push(`"${id}" → "${o.label}" points at missing page "${o.to}"`);
         else stack.push(o.to);
       }
+    } else if (n.cont) {
+      if (!quiz[n.cont.to]) out.push(`"${id}" continues to missing page "${n.cont.to}"`);
+      else stack.push(n.cont.to);
     }
   }
   for (const id of Object.keys(quiz)) if (!seen.has(id)) out.push(`"${id}" can never be reached`);
@@ -39,6 +42,7 @@ export function problems(quiz: Record<string, Node> = QUIZ, root = ROOT): string
     state.set(id, 1);
     const n = quiz[id];
     if (n?.kind === 'q') for (const o of n.options) if (quiz[o.to]) visit(o.to, [...trail, id]);
+    if (n?.kind === 'r' && n.cont && quiz[n.cont.to]) visit(n.cont.to, [...trail, id]);
     state.set(id, 2);
   };
   if (quiz[root]) visit(root, []);

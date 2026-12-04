@@ -907,7 +907,7 @@ function questionPage(pen: Pen, path: string[], hover: string | null, rnd: () =>
   const m = margins(w, h);
   const tw = w - m.l - m.r;
   const hits: Hit[] = [];
-  const no = path.length;
+  const no = path.filter((p) => QUIZ[p].kind === 'q').length;
   const F0 = clamp(Math.min(w / 17, h / 26), 13, 30);
   let headF = F0;
   const b = fit(h - m.t - m.b, F0, (F) => {
@@ -998,7 +998,8 @@ function questionPage(pen: Pen, path: string[], hover: string | null, rnd: () =>
 function verdictPage(pen: Pen, path: string[], hover: string | null, rnd: () => number, flat: boolean, seedN: number) {
   const { w, h } = pen;
   const id = path[path.length - 1];
-  const v = QUIZ[id] as Verdict;
+  const v0 = QUIZ[id] as Verdict;
+  const v: Verdict = v0.alt && path.includes(v0.alt.after) ? { ...v0, blurb: v0.alt.blurb } : v0;
   const m = margins(w, h);
   const tw = w - m.l - m.r;
   const cx = m.l + tw / 2;
@@ -1106,6 +1107,11 @@ function verdictPage(pen: Pen, path: string[], hover: string | null, rnd: () => 
       kind: v.seal,
       canvas: seal(v.seal, Math.min(512, Math.round(r * 2 * pen.s * 1.2)), flat, seedN),
     };
+    if (v.cont) {
+      const op = option(pen, hits, { key: 'cont', kind: 'go', label: v.cont.label, path: [...path, v.cont.to] }, m.l, y, ow, F * 0.95, hover === 'cont');
+      ops.push(op.draw);
+      y += op.height + F * 0.45;
+    }
     const opts: [string, Hit['kind'], string][] = [
       ['tree', 'tree', 'Behold the Tree of Heresies'],
       ['again', 'again', 'Begin again'],
@@ -1475,10 +1481,12 @@ function versoPage(pen: Pen, spec: Spec, rnd: () => number, seedN: number) {
   const id = path[path.length - 1];
   const node = QUIZ[id];
   head(`fol. ${folio(path.length)} v`);
+  let k = 0;
   const steps = path.slice(0, -1).map((qid, i) => {
-    const q = QUIZ[qid] as Question;
+    const q = QUIZ[qid];
+    if (q.kind === 'r') return { n: '', label: `Found ${/^[AEIOU]/.test(q.title) ? 'an' : 'a'} ${q.title}, and read on regardless`, off: true };
     const o = q.options.find((x) => x.to === path[i + 1])!;
-    return { n: roman(i + 1), label: o.said ?? o.label, off: !o.orthodox };
+    return { n: roman(++k), label: o.said ?? o.label, off: !o.orthodox };
   });
   const top = m.t + F * 2.6;
   const noteKey = node.kind === 'q' || NOTES[id] ? id : node.seal;

@@ -182,7 +182,7 @@ function parseHash(): Spec {
       if (!QUIZ[id]) return false;
       if (i === 0) return true;
       const prev = QUIZ[parts[i - 1]];
-      return prev.kind === 'q' && prev.options.some((o) => o.to === id);
+      return prev.kind === 'q' ? prev.options.some((o) => o.to === id) : prev.cont?.to === id;
     });
   const path = valid ? parts : QUIZ[parts[parts.length - 1]] ? pathTo(parts[parts.length - 1]) : null;
   if (!path) return { view: 'cover' };
