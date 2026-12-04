@@ -100,17 +100,6 @@ export function pageTurn(dur = 0.7) {
   puff(t, dur * 0.45, 900, 1700, 0.07); // the lift
   puff(t + dur * 0.3, dur * 0.5, 1400, 600, 0.045, 0.4); // air under the leaf
   puff(t + dur * 0.86, 0.11, 500, 260, 0.11, 0.9); // it lands
-  const o = ctx!.createOscillator();
-  o.frequency.setValueAtTime(110, t + dur * 0.86);
-  o.frequency.exponentialRampToValueAtTime(62, t + dur * 0.86 + 0.09);
-  const og = ctx!.createGain();
-  og.gain.setValueAtTime(0.0001, t + dur * 0.86);
-  og.gain.exponentialRampToValueAtTime(0.07, t + dur * 0.86 + 0.012);
-  og.gain.exponentialRampToValueAtTime(0.0001, t + dur * 0.86 + 0.14);
-  o.connect(og);
-  send(og, 1, 0.05);
-  o.start(t + dur * 0.85);
-  o.stop(t + dur + 0.2);
 }
 
 /** A quill drawn across the skin. */

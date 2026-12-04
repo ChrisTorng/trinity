@@ -837,7 +837,7 @@ function coverPage(pen: Pen, hover: string | null, rnd: () => number): Omit<Art,
     });
     y += S * 1.13 + F * 1.2;
     const lines: { t: string; style: string; link?: boolean }[] = [
-      { t: 'Test your theological and Christological firmness, if you dare.', style: 'italic' },
+      { t: 'Test your theological and Christological firmness, if you dare!', style: 'italic' },
       { t: 'Want some help? Here is the Nicene Creed.', style: '', link: true },
       { t: 'Want to have some fun? Ignore it.', style: '' },
     ];
@@ -896,7 +896,7 @@ function coverPage(pen: Pen, hover: string | null, rnd: () => number): Omit<Art,
     hits,
     reveal: [0, 0, 0, 0],
     seal: null,
-    text: 'Into which Trinitarian heresy hath ye fallen? A quiz in the form of a book. Test your theological and Christological firmness, if you dare.',
+    text: 'Into which Trinitarian heresy hath ye fallen? A quiz in the form of a book. Test your theological and Christological firmness, if you dare!',
   };
 }
 
