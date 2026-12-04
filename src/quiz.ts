@@ -76,9 +76,9 @@ export const QUIZ: Record<string, Node> = {
     kind: 'q',
     prompt: 'Was Jesus Christ the Son of God?',
     options: [
-      { label: 'Yes, it says so on the tin', to: 'kids', orthodox: true, said: 'Yes, Jesus is the Son of God' },
-      { label: 'No, God doesn’t do that sort of thing', to: 'messiah', said: 'No, Jesus is not the Son of God' },
-      { label: 'Didn’t even exist, mate', to: 'otherfaith', said: 'Jesus did not even exist' },
+      { label: 'Yes', to: 'kids', orthodox: true, said: 'Yes, Jesus is the Son of God' },
+      { label: 'No', to: 'messiah', said: 'No, Jesus is not the Son of God' },
+      { label: 'Didn\'t even exist', to: 'otherfaith', said: 'Jesus did not even exist' },
     ],
   },
   messiah: {
