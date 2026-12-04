@@ -56,10 +56,10 @@ export const QUIZ: Record<string, Node> = {
       'In the beginning was the Word, and the Word was with God, and the Word was God. To whom does “the Word” refer?',
     gloss: 'John 1:1',
     options: [
-      { label: 'God the Father, obviously', to: 'jewish', said: 'The Word is God the Father' },
-      { label: 'The Logos, consubstantial with the Father', to: 'son', orthodox: true, said: 'The Word is Jesus Christ' },
-      { label: 'The Holy Ghost, qua divine utterance', to: 'essene', said: 'The Word is the Holy Spirit' },
-      { label: 'Melchizedek. Trust me.', to: 'melchizedek', said: 'The Word is Melchizedek' },
+      { label: 'God the Father', to: 'jewish', said: 'The Word is God the Father' },
+      { label: 'Jesus Christ', to: 'son', orthodox: true, said: 'The Word is Jesus Christ' },
+      { label: 'The Holy Spirit', to: 'essene', said: 'The Word is the Holy Spirit' },
+      { label: 'Melchizedek', to: 'melchizedek', said: 'The Word is Melchizedek' },
     ],
   },
   melchizedek: {
