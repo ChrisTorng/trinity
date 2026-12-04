@@ -69,7 +69,7 @@ export const QUIZ: Record<string, Node> = {
     options: [
       { label: 'A theophany of the Holy Spirit', to: 'hieracite', said: 'Melchizedek is a manifestation of the Holy Spirit' },
       { label: 'Jesus, doing a cameo', to: 'sethian', said: 'Melchizedek is Jesus Christ, in an earlier appearance' },
-      { label: 'A celestial power superior to Christ, per Hebrews 7', to: 'melchizedekian', said: 'Melchizedek is a heavenly power greater than Christ' },
+      { label: 'A heavenly priest for ever, per Hebrews 7', to: 'melchizedekian', said: 'Melchizedek is a heavenly priest for ever' },
     ],
   },
   son: {
@@ -141,7 +141,7 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'By whom was Jesus made incarnate of the Virgin Mary?',
     options: [
       { label: 'The Father, naturally. Who else?', to: 'hellenist', said: 'He was made incarnate by God the Father' },
-      { label: 'Himself. Bootstraps.', to: 'heinlein', said: 'He made himself incarnate' },
+      { label: 'The Son himself. Who else would he trust?', to: 'heinlein', said: 'He made himself incarnate' },
       { label: 'By the operation of the Holy Ghost', to: 'theotokos', orthodox: true, said: 'He was made incarnate by the Holy Spirit' },
     ],
   },
@@ -152,7 +152,7 @@ export const QUIZ: Record<string, Node> = {
     options: [
       { label: 'Yes: if Jesus is God, his mother is the Mother of God', to: 'natures', orthodox: true, said: 'Yes, Mary is the Mother of God, the Theotokos' },
       { label: 'No: she bore his humanity, and God has no mother', to: 'nestorian', said: 'Mary bore his humanity, but is not the Mother of God' },
-      { label: 'She was a pipe, and the Word ran through her like water', to: 'valentinian', said: 'Mary was a pipe, and the Word ran through her like water' },
+      { label: 'She was the channel; the Word passed through her', to: 'valentinian', said: 'Mary was a channel, and the Word passed through her' },
     ],
   },
   natures: {
@@ -180,8 +180,8 @@ export const QUIZ: Record<string, Node> = {
     options: [
       { label: 'God the Son', to: 'analogy', orthodox: true, said: 'God the Son suffered on the cross' },
       { label: 'God the Father. Same God, isn’t it?', to: 'patripassian', said: 'God the Father suffered on the cross' },
-      { label: 'Nobody. The body was a hologram.', to: 'docetist', said: 'Nobody suffered: he only seemed to have a body' },
-      { label: 'Simon of Cyrene, substituted at the last minute, per Basilides', to: 'basilidean', said: 'Simon of Cyrene suffered on the cross, after a switch' },
+      { label: 'Nobody. God cannot suffer.', to: 'docetist', said: 'Nobody suffered: God cannot suffer' },
+      { label: 'Simon of Cyrene. Lovely man.', to: 'basilidean', said: 'Simon of Cyrene suffered on the cross' },
     ],
   },
   analogy: {
