@@ -771,7 +771,7 @@ function backMark(pen: Pen, m: Margins, F: number, hits: Hit[], hover: string | 
 }
 
 /** A creature and a muttered note, centred in a box, if the box is big enough to hold them. */
-/** The scribe's own hand: a small, cramped Insular minuscule, each letter set down a little askew, word gaps narrow. */
+/** The scribe's own hand: a small, cramped uncial, each letter set down a little askew, word gaps narrow. */
 function scrawl(pen: Pen, fs: number, seed: number) {
   const track = -fs * 0.015, gap = fs * 0.3;
   const glyphs = (t: string) => {
