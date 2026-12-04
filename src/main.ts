@@ -1,6 +1,6 @@
 import * as sfx from './audio';
 import { card, compose, composeVerso, type Art, type Hit, type Spec } from './folio';
-import { loadFonts } from './fonts';
+import { loadFonts, loadUnciala } from './fonts';
 import { Book, type Leaf, type LeafDraw, type Rect } from './gl';
 import { pathTo } from './graph';
 import { QUIZ, ROOT, WAX, type Verdict } from './quiz';
@@ -727,6 +727,16 @@ async function boot() {
   document.body.classList.add('ready');
   if (book) requestAnimationFrame(frame);
   else paint2d();
+  // the scribe's own hand, where Adobe will serve it; reletter what is on the desk when it arrives
+  void loadUnciala().then((ok) => {
+    if (!ok) return;
+    warm.clear();
+    if (turning) endTurn(turning.mode === 'drag' ? false : turning.commit);
+    recompose(shown);
+    if (shown.verso && book) book.free(shown.verso.leaf);
+    shown.verso = makeVerso(shown.spec);
+    if (!book) paint2d();
+  });
 }
 void boot();
 

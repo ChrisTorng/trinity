@@ -2,7 +2,7 @@
 //   ink  – what a scribe would write (iron-gall ink, vermilion rubrics, lapis grounds)
 //   mat  – where gold leaf lies (green) and how high it stands off the skin (red)
 // The shader turns those into vellum, gilding and shadow.
-import { BODY, UNCIAL } from './fonts';
+import { BODY, hand as HAND, UNCIAL } from './fonts';
 import { folio, MAX_SCORE, pathTo, roman, score, spine } from './graph';
 import { creatureFor, drawCreature, NOTES } from './margin';
 import { QUIZ, SEALS, WAX, type Question, type Seal, type Verdict } from './quiz';
@@ -771,12 +771,12 @@ function backMark(pen: Pen, m: Margins, F: number, hits: Hit[], hover: string | 
 }
 
 /** A creature and a muttered note, centred in a box, if the box is big enough to hold them. */
-/** The scribe's own hand: a small, cramped uncial, each letter set down a little askew, word gaps narrow. */
+/** The scribe's own hand: a small, cramped Insular minuscule, each letter set down a little askew, word gaps narrow. */
 function scrawl(pen: Pen, fs: number, seed: number) {
   const track = -fs * 0.015, gap = fs * 0.3;
   const glyphs = (t: string) => {
     const r = rng(seed ^ hashStr(t));
-    pen.font(fs, UNCIAL);
+    pen.font(fs, HAND.family, "", HAND.weight);
     return [...t].map((ch) => {
       const k = 0.94 + r() * 0.1;
       return { ch, k, w: ch === ' ' ? gap : pen.measure(ch) * k + track, dy: (r() - 0.5) * fs * 0.08, rot: (r() - 0.5) * 0.15, a: 0.74 + r() * 0.26 };
@@ -793,7 +793,7 @@ function scrawl(pen: Pen, fs: number, seed: number) {
         c.translate(x, y + g.dy);
         c.rotate(g.rot);
         c.globalAlpha = g.a;
-        pen.font(fs * g.k, UNCIAL);
+        pen.font(fs * g.k, HAND.family, "", HAND.weight);
         c.fillText(g.ch, 0, 0);
         c.restore();
       }
@@ -806,9 +806,10 @@ function scrawl(pen: Pen, fs: number, seed: number) {
 /** A creature and a muttered note, centred in a box, if the box is big enough to hold them. */
 function marginalia(pen: Pen, id: string, noteKey: string, cx: number, top: number, width: number, height: number, F: number, seed: number) {
   const c = pen.ink;
-  const note = NOTES[noteKey];
-  if (!note) return;
-  const fs = F * 0.74;
+  const raw = NOTES[noteKey];
+  if (!raw) return;
+  const note = HAND.letters(raw);
+  const fs = F * 0.86;
   const hand = scrawl(pen, fs, seed);
   // wrap by the hand's own widths
   const lines: string[] = [];
