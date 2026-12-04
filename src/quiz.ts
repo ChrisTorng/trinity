@@ -121,9 +121,9 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'When did Jesus become the Son of God?',
     options: [
       { label: 'Before time began', to: 'arian', said: 'He became the Son before time began' },
-      { label: 'Ab aeterno, without beginning', to: 'born', orthodox: true, said: 'He has always been the Son of God, without beginning' },
-      { label: 'At his conception, like the rest of us', to: 'socinian', said: 'He became the Son of God at his conception' },
-      { label: 'At his baptism. The dove was the paperwork.', to: 'adoptionist', said: 'He became the Son of God at his baptism' },
+      { label: 'Always was', to: 'born', orthodox: true, said: 'He has always been the Son of God, without beginning' },
+      { label: 'At his conception', to: 'socinian', said: 'He became the Son of God at his conception' },
+      { label: 'At his baptism', to: 'adoptionist', said: 'He became the Son of God at his baptism' },
     ],
   },
   born: {
