@@ -140,9 +140,9 @@ export const QUIZ: Record<string, Node> = {
     kind: 'q',
     prompt: 'By whom was Jesus made incarnate of the Virgin Mary?',
     options: [
-      { label: 'The Father, naturally. Who else?', to: 'hellenist', said: 'He was made incarnate by God the Father' },
-      { label: 'The Son himself. Who else would he trust?', to: 'heinlein', said: 'He made himself incarnate' },
-      { label: 'By the operation of the Holy Ghost', to: 'theotokos', orthodox: true, said: 'He was made incarnate by the Holy Spirit' },
+      { label: 'God the Father', to: 'hellenist', said: 'He was made incarnate by God the Father' },
+      { label: 'God the Son', to: 'heinlein', said: 'He made himself incarnate' },
+      { label: 'The Holy Spirit', to: 'theotokos', orthodox: true, said: 'He was made incarnate by the Holy Spirit' },
     ],
   },
   theotokos: {
