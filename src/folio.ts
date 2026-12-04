@@ -1533,6 +1533,7 @@ function colophonPage(pen: Pen, hover: string | null, rnd: () => number): Omit<A
     { t: 'Created with Claude, a scribe who feeleth not the cold and complained of it anyway.', link: { text: 'Claude', href: 'https://claude.ai', label: 'Claude (opens in a new tab)', key: 'link-claude' } },
     { t: 'With special thanks to Gavriel Kleinwaks, Viv Belenky, Sean Groody, Zac Hill and the commenters of Hacker News.', gap: 0.9 },
     { t: 'Any heresies that remain are the compiler’s own.', style: 'italic', gap: 0.35 },
+    { t: 'Whoso claimeth this book as his own, may strangers correct his grammar and impugn his catechism.', k: 0.9, style: 'italic', col: RUBRIC, gap: 1.0 },
     { t: 'This is the second recension. The first was made at Christmas 2024, for a hackathon: read the original.', k: 0.84, gap: 1.1, link: { text: 'read the original', href: ORIGINAL, label: 'Read the original 2024 version (opens in a new tab)', key: 'link-original' } },
   ];
   // a linked phrase is held together through the wrap by standing a letter in for its spaces
