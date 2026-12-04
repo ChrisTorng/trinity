@@ -131,7 +131,7 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'The Son’s nativity is twofold: once of the Father, and once of the Virgin Mary. When was the first?',
     gloss: 'Duplex nativitas, the theologians call it.',
     options: [
-      { label: 'Begotten of the Father, before all ages', to: 'incarnate', orthodox: true, said: 'He was begotten of the Father, before all ages' },
+      { label: 'Before all ages', to: 'incarnate', orthodox: true, said: 'His first birth was before all ages, of the Father' },
       { label: 'Around the year 0', to: 'confused', said: 'His first birth was around the year 0' },
       { label: 'Somewhere between 6 and 4 BC', to: 'scholar', said: 'His first birth was somewhere between 6 and 4 BC' },
     ],
