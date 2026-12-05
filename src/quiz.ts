@@ -109,6 +109,7 @@ export const QUIZ: Record<string, Node> = {
     options: [
       { label: 'Yes, peace be upon him', to: 'abrahamic', said: 'Yes, Jesus was a prophet' },
       { label: 'No, just a nice man with some good ideas', to: 'existed', said: 'Jesus was not a prophet, just a nice man with some good ideas' },
+      { label: 'A false messiah. John the Baptist was the real prophet', to: 'mandaean', said: 'Jesus was a false messiah; John the Baptist was the real prophet' },
     ],
   },
   existed: {
@@ -327,6 +328,15 @@ export const QUIZ: Record<string, Node> = {
     blurb:
       'If Jesus never existed, you are outside the realm of Christian heresy altogether, and into the realm of other religions and philosophies. Honestly, it is quieter out there.',
   },
+  mandaean: {
+    kind: 'r',
+    seal: 'extra',
+    title: 'Mandaean',
+    when: 'Southern Mesopotamia, to this day',
+    blurb:
+      'The last Gnostics still standing, and still baptising, always in running water, which they call yardna, after the Jordan. They hold John the Baptist the greatest and last of the prophets, and Jesus a false messiah. When the Portuguese found them at the head of the Gulf, they said they were Christians converted by St. John; it was 1609 before anyone thought to ask which John. Since the Iraq war most have left the rivers, and there are some sixty or seventy thousand in the world.',
+  },
+
   abrahamic: {
     kind: 'r',
     seal: 'extra',
