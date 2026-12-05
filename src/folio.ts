@@ -1089,7 +1089,8 @@ function verdictPage(pen: Pen, path: string[], hover: string | null, rnd: () => 
   const { w, h } = pen;
   const id = path[path.length - 1];
   const v0 = QUIZ[id] as Verdict;
-  const v: Verdict = v0.alt && path.includes(v0.alt.after) ? { ...v0, blurb: v0.alt.blurb } : v0;
+  const alt = v0.alt && (v0.alt.direct ? path[path.length - 2] === v0.alt.after : path.includes(v0.alt.after));
+  const v: Verdict = alt ? { ...v0, blurb: v0.alt!.blurb } : v0;
   const m = margins(w, h);
   const tw = w - m.l - m.r;
   const cx = m.l + tw / 2;

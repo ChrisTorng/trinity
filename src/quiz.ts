@@ -29,7 +29,8 @@ export type Question = { kind: 'q'; prompt: string; options: Option[]; gloss?: s
 export type Verdict = {
   kind: 'r'; title: string; blurb: string; seal: Seal; when?: string;
   cont?: { label: string; to: string };
-  alt?: { after: string; blurb: string };
+  /** A different blurb when the road passed through `after`; with `direct`, only when it was the page just before. */
+  alt?: { after: string; blurb: string; direct?: boolean };
 };
 export type Node = Question | Verdict;
 
@@ -98,6 +99,7 @@ export const QUIZ: Record<string, Node> = {
     prompt: 'Was Jesus the Messiah?',
     options: [
       { label: 'Yes, the anointed of Israel, and no more than that', to: 'ebionite', said: 'Yes, Jesus was the Messiah' },
+      { label: 'Yes, al-Masih, peace be upon him', to: 'abrahamic', said: 'Yes, Jesus was the Messiah, al-Masih, peace be upon him' },
       { label: 'No, he was a very naughty boy', to: 'prophet', said: 'No, he was not the Messiah, he was a very naughty boy' },
     ],
   },
@@ -223,9 +225,9 @@ export const QUIZ: Record<string, Node> = {
       { label: '…water: ice, liquid and steam', to: 'modalist', said: 'The Trinity is like water: ice, liquid and steam' },
       { label: '…the sun, its light, and its heat', to: 'arian', said: 'The Trinity is like the sun, its light, and its heat' },
       { label: '…three friends on one committee', to: 'tritheist', said: 'The Trinity is like three friends on one committee' },
-      { label: '…a brick: fire, water and clay', to: 'divine', orthodox: true, said: 'The Trinity is like a brick: fire, water and clay',
+      { label: '…nothing. Please do not make me do this.', to: 'divine', orthodox: true, said: 'The Trinity is like nothing. Please do not make me do this.',
         settled:
-          'St. Spyridon, a shepherd bishop from Cyprus, is said to have squeezed a brick before the council of Nicaea. Fire rose from it, water ran down, and clay stayed in his hand. No other analogy has come with a miracle.' },
+          'Gregory of Nazianzus tried the spring and its stream, then the sun and its ray, found a heresy in each, and advised letting the images go. Only St. Spyridon is said to have got away with one: at Nicaea he squeezed a brick, and fire rose, water ran down, and clay stayed in his hand. He had a miracle.' },
     ],
   },
   divine: {
@@ -330,7 +332,7 @@ export const QUIZ: Record<string, Node> = {
     seal: 'extra',
     title: 'Abrahamic Monotheist',
     blurb:
-      'You’re a person of the Book, mashallah! Islam and the Bahá’í Faith both honour Jesus as a prophet and a great teacher, but not as God, and not as the Son of God.',
+      'You’re a person of the Book, mashallah! Islam and the Bahá’í Faith both honour Jesus as a prophet and a great teacher, and the Qur’an calls him the Messiah, but not God, and not the Son of God.',
   },
   uu: {
     kind: 'r',
@@ -424,7 +426,12 @@ export const QUIZ: Record<string, Node> = {
     title: 'Arian',
     when: 'Alexandria, AD 318',
     blurb:
-      'Arius taught that the Son was the first and greatest of God’s creations, divine but not eternal: “there was when he was not.” The Council of Nicaea condemned it in 325, and the rest of the fourth century was spent fighting about it anyway.',
+      'Arius taught that the Son was the first and greatest of God’s creations, divine but not eternal: “there was when he was not.” The Council of Nicaea condemned it in 325, and the rest of the fourth century was spent fighting about it anyway.',    alt: {
+      after: 'became',
+      direct: true,
+      blurb:
+        'To become the Son, he must first have been something else. Arius taught that the Son was the first and greatest of God’s creations, divine but not eternal: “there was when he was not.” The Council of Nicaea condemned it in 325, and the rest of the fourth century was spent fighting about it anyway.',
+    },
   },
   socinian: {
     kind: 'r',
