@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>你落入了哪一種三位一體異端？</title><style>
+:root{color-scheme:light dark;font:17px/1.65 system-ui,sans-serif}body{max-width:720px;margin:auto;padding:18px}h1{font-size:1.5rem;line-height:1.4}h2{font-size:1.3rem}button{font:inherit;color:inherit;background:transparent;border:1px solid #888;border-radius:8px;padding:12px;text-align:left;cursor:pointer}button:hover{background:#8882}.choices{display:grid;gap:10px}nav{display:flex;gap:8px;flex-wrap:wrap}nav button{padding:4px 12px}small,footer{opacity:.75}footer{margin-top:32px;font-size:.85rem}a{color:inherit}summary{cursor:pointer}li{margin:6px 0}#app{min-height:220px}
+</style></head><body><h1>你落入了哪一種三位一體異端？</h1><p><small>繁體中文・和合本用語・原作天主教觀點，並非新教各宗派共同判準。</small></p><nav><button id="back">上一題</button><button id="reset">重新開始</button><button id="tree">所有結果</button></nav><main id="app" aria-live="polite"></main><footer>原作：<a href="https://blesswrong.com/#liber">Blesswrong</a> · <a href="https://github.com/wearsshoes/trinity">原始碼</a> · <a href="https://github.com/ChrisTorng/trinity">繁體中文 Fork</a>。保留原作分支及教義判定。</footer><script type="module">
+import {QUIZ,ROOT} from '../src/quiz.ts';
+import {questions,verdicts,alt,seals} from './translation.js';
+const app=document.querySelector('#app');let path=[ROOT],history=[];
+const el=(tag,text,parent=app)=>{const n=document.createElement(tag);n.textContent=text;parent.append(n);return n};
+function btn(text,fn,parent=app){const n=el('button',text,parent);n.onclick=fn;return n}
+function go(id){history.push([...path]);path.push(id);render()}
+function render(){app.replaceChildren();const id=path.at(-1),n=QUIZ[id];document.querySelector('#back').disabled=!history.length;const count=path.filter(x=>QUIZ[x].kind==='q').length;
+if(n.kind==='q'){const t=questions[id];el('small','第 '+count+' 題');el('h2',t[0]);const c=el('div','');c.className='choices';n.options.forEach((o,i)=>btn(t[i+1],()=>go(o.to),c))}
+else{const t=verdicts[id];el('p',seals[n.seal]);el('h2',t[0]+'（'+n.title+'）');const useAlt=n.alt&&(n.alt.direct?path.at(-2)===n.alt.after:path.includes(n.alt.after));el('p',useAlt?(id==='arian'?alt.arian+' '+t[1]:alt[id]):t[1]);let score=path.slice(0,-1).filter((x,i)=>QUIZ[x].kind==='q'&&QUIZ[x].options.some(o=>o.to===path[i+1]&&o.orthodox)).length;el('small','原作正統路徑得分：'+score+' / 18');if(n.cont){el('p','');btn('仍然繼續作答',()=>go(n.cont.to))}const d=el('details','');el('summary','查看答題歷程',d);const l=el('ol','',d);path.slice(0,-1).forEach((x,i)=>{const q=QUIZ[x];if(q.kind==='q'){const j=q.options.findIndex(o=>o.to===path[i+1]);el('li',questions[x][0]+' — '+questions[x][j+1],l)}})}
+}
+document.querySelector('#back').onclick=()=>{if(history.length){path=history.pop();render()}else render()};
+document.querySelector('#reset').onclick=()=>{path=[ROOT];history=[];render()};
+document.querySelector('#tree').onclick=()=>{app.replaceChildren();el('h2','所有可能結果');for(const [id,n] of Object.entries(QUIZ)){if(n.kind==='r'){const d=el('details','');el('summary',verdicts[id][0]+'（'+seals[n.seal]+'）',d);el('p',verdicts[id][1],d)}}btn('返回作答',render)};
+render();
+</script></body></html>

@@ -1,0 +1,1 @@
+# 繁體中文測驗\n\n原作 wearsshoes/trinity。繁體中文介面使用上帝版和合本用語，完全沿用 src/quiz.ts 的選項順序、分支、分類、正統標記與續答機制。結局說明目前為繁中摘要，原始完整英文保留於 src/quiz.ts。\n\n本機開發：npm install，npm run dev，開啟 /zh/。\n
