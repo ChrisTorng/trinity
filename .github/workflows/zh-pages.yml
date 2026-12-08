@@ -23,6 +23,13 @@ jobs:
       - run: npm run check
       - run: npx tsx zh/check.ts
       - run: npx vite build --config zh/vite.config.mjs
+      - name: Test mobile navigation in Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install chromium
+          npx vite preview --config zh/vite.config.mjs --host 127.0.0.1 --port 4173 > /tmp/trinity-preview.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node zh/smoke.mjs
       - uses: actions/configure-pages@v5
         with:
           enablement: true
@@ -44,18 +51,18 @@ jobs:
           SITE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
           python3 - <<'PY'
-          import os, re, time, urllib.request, urllib.parse
+          import os, re, time, urllib.request, urllib.parse, urllib.error
           url = re.sub(r'^http:', 'https:', os.environ['SITE_URL'])
           for attempt in range(6):
               try:
-                  with urllib.request.urlopen(url, timeout=15) as response:
+                  with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36','Accept':'text/html,application/xhtml+xml'}), timeout=15) as response:
                       html = response.read().decode('utf-8')
                       final_url = response.url
                   assert '你落入了哪一種三位一體異端？' in html, 'Wrong page title'
                   match = re.search(r'<script[^>]+src="([^"]+)"', html)
                   assert match, 'Missing JavaScript bundle'
                   asset = urllib.parse.urljoin(final_url, match.group(1))
-                  with urllib.request.urlopen(asset, timeout=15) as response:
+                  with urllib.request.urlopen(urllib.request.Request(asset, headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36','Accept':'*/*'}), timeout=15) as response:
                       script = response.read().decode('utf-8')
                   assert '太初有道' in script and '正統信仰' in script, 'Wrong quiz bundle'
                   print('Verified live site:', final_url)
@@ -63,6 +70,9 @@ jobs:
                   break
               except Exception as exc:
                   print(f'Attempt {attempt+1}: {exc}', flush=True)
+                  if isinstance(exc, urllib.error.HTTPError):
+                      print('HTTP headers:', exc.headers, flush=True)
+                      print('HTTP body:', exc.read(500).decode('utf-8', 'replace'), flush=True)
                   if attempt == 5: raise
                   time.sleep(5)
           PY
