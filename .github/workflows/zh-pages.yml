@@ -38,3 +38,31 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify live Chinese quiz over HTTPS
+        env:
+          SITE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          python3 - <<'PY'
+          import os, re, time, urllib.request, urllib.parse
+          url = re.sub(r'^http:', 'https:', os.environ['SITE_URL'])
+          for attempt in range(6):
+              try:
+                  with urllib.request.urlopen(url, timeout=15) as response:
+                      html = response.read().decode('utf-8')
+                      final_url = response.url
+                  assert '你落入了哪一種三位一體異端？' in html, 'Wrong page title'
+                  match = re.search(r'<script[^>]+src="([^"]+)"', html)
+                  assert match, 'Missing JavaScript bundle'
+                  asset = urllib.parse.urljoin(final_url, match.group(1))
+                  with urllib.request.urlopen(asset, timeout=15) as response:
+                      script = response.read().decode('utf-8')
+                  assert '太初有道' in script and '正統信仰' in script, 'Wrong quiz bundle'
+                  print('Verified live site:', final_url)
+                  print('Verified quiz bundle:', asset)
+                  break
+              except Exception as exc:
+                  print(f'Attempt {attempt+1}: {exc}', flush=True)
+                  if attempt == 5: raise
+                  time.sleep(5)
+          PY
