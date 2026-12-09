@@ -9,3 +9,24 @@ details{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin:12
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.76rem;line-height:1.75;padding:10px 2px 0;margin-top:6px}footer p{margin:0 0 6px}
 @media(max-width:480px){.masthead{padding:10px 0}.intro{padding:18px 0 16px}.title-break{display:block}.intro>p:last-child{font-size:.82rem}.panel{border-radius:15px;padding:19px 15px}.choice{grid-template-columns:28px minmax(0,1fr) 10px;padding:11px 10px;gap:9px;min-height:56px}.choice-letter{width:28px;height:28px}.controls{padding:12px 1px}.secondary{padding:7px 13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Cover is a separate history entry. The quiz itself contains no recurring site chrome. */
+[hidden]{display:none!important}
+.shell[data-view="question"]{padding-top:clamp(12px,3vw,28px);padding-bottom:max(10px,env(safe-area-inset-bottom));}
+.shell[data-view="question"] .panel{padding:clamp(16px,3.6vw,26px);}
+.shell[data-view="question"] .section-label{margin-bottom:9px}
+.shell[data-view="question"] h2{font-size:clamp(1.22rem,4.4vw,1.65rem);line-height:1.42;margin-bottom:16px}
+.shell[data-view="question"] .choices{gap:8px}
+.shell[data-view="question"] .choice{min-height:48px;padding:9px 11px;line-height:1.45}
+.shell[data-view="question"] .controls{padding:10px 0}
+.shell[data-view="question"] .secondary{background:transparent;border-color:transparent;color:var(--muted);padding:6px 10px}
+.shell[data-view="verdict"],.shell[data-view="catalog"]{padding-top:clamp(12px,3vw,28px)}
+.cover-note,.history-context{color:var(--muted);font-size:.9rem}
+.result-reason{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}
+.result-reason h3{font-size:1.05rem;margin:0 0 8px}
+.result-reason p{margin:8px 0}
+.history-choice{color:var(--accent);font-weight:600;margin:6px 0}
+.result-history li{padding-bottom:10px;border-bottom:1px solid var(--line)}
+.result-catalog{width:100%;margin-top:6px}
+@media(max-width:480px){.shell[data-view="question"]{padding-left:10px;padding-right:10px}.shell[data-view="question"] .panel{padding:15px 13px}.shell[data-view="question"] .choice{grid-template-columns:26px minmax(0,1fr) 10px;gap:8px}.shell[data-view="question"] .choice-letter{width:26px;height:26px}}
+@media(max-height:560px) and (max-width:480px){.shell[data-view="question"]{padding-top:6px}.shell[data-view="question"] .panel{padding:12px}.shell[data-view="question"] h2{margin-bottom:10px}.shell[data-view="question"] .choices{gap:6px}.shell[data-view="question"] .choice{min-height:44px;padding:7px 9px}.shell[data-view="question"] .controls{padding:4px 0}}
